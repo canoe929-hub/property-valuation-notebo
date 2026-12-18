@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:20;background:var(--night);color:#fff;paddi
 header .lg{width:34px;height:34px;flex:none;display:block}
 header .tt{flex:1;min-width:0;line-height:1.2}
 header h1{font-size:16.5px;margin:0;font-weight:700;letter-spacing:.5px}
-header .mot{font-family:var(--num);font-size:9.5px;font-weight:600;color:var(--gold);letter-spacing:1.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;margin-top:2px}
+header .mot{font-family:var(--num);font-size:9px;font-weight:600;color:var(--gold);letter-spacing:.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;margin-top:2px}
 body.lock{overflow:hidden}
 body.selmode main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 .sheet{padding:0!important;overscroll-behavior:contain}
@@ -239,8 +239,9 @@ svg.ch text{font-family:var(--num)}
 /* ====================== store ====================== */
 const KEY = "zx-appraisal-v1";
 /* ===== 版本：每次修改都往上加，方便之後迭代對照 ===== */
-const APP_VER = "v2.5";
+const APP_VER = "v2.6";
 const CHANGELOG = [
+  ["v2.6","2026/12/18","修正：資料量大時匯出備份卡在「加密中…」（編碼改分段處理）；加密失敗會顯示原因；頁首英文標語完整顯示"],
   ["v2.5","2026/12/18","修正：從主畫面開啟時匯出備份沒有檔案 → 改用分享選單「儲存到檔案」；備份密碼改用隱藏輸入框（不再明文顯示）"],
   ["v2.4","2026/12/18","修正：從主畫面開啟時整個畫面往下偏移（移除 iOS 透明狀態列設定）"],
   ["v2.3","2026/12/18","加到手機主畫面時使用 Logo 圖示（iPhone 180px／Android 192px）"],
@@ -501,7 +502,7 @@ function render(){ refresh(); ({est:renderEst,ana:renderAna,comm:renderComm,list
 function badge(){ const b=$("#bkBadge"); const t=S.meta.lastBackup;
   if(!S.records.length && !(S.comps||[]).length){ b.textContent="0 筆"; return; }
   if(!t){ b.textContent=`${S.records.length+(S.comps||[]).length} 筆．未備份`; b.style.background="rgba(233,207,201,.35)"; return; }
-  const d=Math.floor((Date.now()-t)/864e5); b.textContent=`${S.records.length+(S.comps||[]).length} 筆．${d===0?"今天":d+" 天前"}備份`;
+  const d=Math.floor((Date.now()-t)/864e5); b.textContent=`${S.records.length+(S.comps||[]).length} 筆．${d===0?"今天備份":d+"天前"}`;
   b.style.background = d>14 ? "rgba(233,207,201,.35)" : "rgba(255,255,255,.16)"; }
 const emptyMsg = `<div class="card empty">還沒有物件資料。<br>到「資料」匯入，或到「物件」按右下角 ＋ 新增。</div>`;
 const districts = () => [...new Set([...Object.keys(S.zones), ...E.map(r=>r.district)])].filter(d=>d&&d!=="未知");
@@ -1449,8 +1450,8 @@ async function readTextFile(file){
   return t.replace(/^﻿/,"");
 }
 /* --- crypto --- */
-const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a)));
-const ub64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+const b64 = a => { const u=new Uint8Array(a); let s=""; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s); };
+const ub64 = s => { const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
 async function deriveKey(pw, salt, iter){ const k=await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:iter, hash:"SHA-256"}, k, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]); }
 async function encryptData(obj, pw){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)), iter=310000;
@@ -1477,7 +1478,8 @@ function exportSheet(){
   $("#ex-go").onclick=async()=>{ const p1=$("#ex-p1").value, p2=$("#ex-p2").value;
     if(p1.length<6){ toast("密碼至少 6 個字"); return; } if(p1!==p2){ toast("兩次密碼不一樣"); return; }
     $("#ex-go").disabled=true; $("#ex-go").textContent="加密中…";
-    const enc=await encryptData({records:S.records, comps:S.comps||[], zones:S.zones, ver:APP_VER}, p1);
+    let enc; try{ enc=await encryptData({records:S.records, comps:S.comps||[], zones:S.zones, ver:APP_VER}, p1); }
+    catch(err){ $("#ex-go").disabled=false; $("#ex-go").textContent="加密"; $("#ex-out").innerHTML=`<div class="warn-line">加密失敗：${esc(err&&err.message||err)}<br>請截圖給我</div>`; return; }
     const d=new Date(); const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}_${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}`;
     const name=`估價紀錄備份_${ds}.json`, text=JSON.stringify(enc), file=new File([text],name,{type:"application/json"});
     const canShare = !!(navigator.canShare && navigator.canShare({files:[file]}));

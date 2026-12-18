@@ -7,19 +7,47 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="估價紀錄">
-<meta name="theme-color" content="#4A6274">
+<meta name="theme-color" content="#1F2D38">
 <title>估價紀錄｜高雄行情分析</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2D38'/%3E%3Cg fill='%23EDE6D6'%3E%3Crect x='13' y='36' width='6' height='15' rx='1'/%3E%3Crect x='24' y='26' width='25' height='5.5' rx='1'/%3E%3Cpath d='M36 15h6v31.5q0 4.5-4.5 4.5H29v-5.5h7z'/%3E%3C/g%3E%3Ccircle cx='13' cy='27.5' r='2.1' fill='none' stroke='%23C9A46A' stroke-width='1.3'/%3E%3Ccircle cx='24' cy='16.3' r='1.8' fill='%23C9A46A' opacity='.55'/%3E%3Ccircle cx='51.5' cy='10.5' r='3.6' fill='%23E8B964'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#F6F5F2; --card:#FFFFFF; --ink:#262626; --ink2:#4D4D4D; --muted:#6B6B6B; --line:#E3E0DA;
   --slate:#4A6274; --slateL:#E3E9EE; --teal:#4F7C7A; --tealL:#E2EEEC; --amber:#8C6B3F; --amberL:#F3EDE1;
   --rose:#9E5A5A; --roseL:#F3E6E3; --build:#3F7DB0; --land:#BC8445; --input:#F7F0D4;
-  --r:12px; --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --night:#1F2D38; --r:12px; --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
-header{position:sticky;top:0;z-index:20;background:var(--slate);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
-header h1{font-size:17px;margin:0;font-weight:700;flex:1;letter-spacing:.5px}
+header{position:sticky;top:0;z-index:20;background:var(--night);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px}
+header .lg{width:34px;height:34px;flex:none;display:block}
+header .tt{flex:1;min-width:0;line-height:1.2}
+header h1{font-size:16.5px;margin:0;font-weight:700;letter-spacing:.5px}
+header .mot{font-size:11px;color:#C9B892;letter-spacing:1.5px}
+body.lock{overflow:hidden}
+body.selmode main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.sheet{padding:0!important;overscroll-behavior:contain}
+.shd{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.shd h3{flex:1;min-width:0;margin:0;font-size:16px;color:var(--slate);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.shd .acts{display:flex;gap:6px}.shd .btn{padding:7px 13px;font-size:14px}
+.shd .x{border:0;background:var(--slateL);color:var(--slate);width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:700;cursor:pointer;flex:none}
+.sbd{padding:12px 14px calc(18px + env(safe-area-inset-bottom))}
+.case{content-visibility:auto;contain-intrinsic-size:auto 76px}
+.case.picked{border-color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber);background:#FFFBF2}
+.case .ck{display:none;float:left;width:22px;height:22px;border-radius:6px;border:2px solid #C8C2B4;margin:2px 8px 0 0}
+.selmode .case[data-cid] .ck{display:block}.case.picked .ck{background:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 3px #fff}
+.selbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:32;display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--night);color:#fff;font-size:14px}
+.selbar .btn{padding:8px 12px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(128px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:var(--night);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.rpt{background:#FFFDF6;border:1px solid #E6DCC3;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text}
+.seg{display:flex;background:var(--slateL);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-size:14px;padding:7px 4px;border-radius:8px;color:var(--slate);cursor:pointer}
+.seg button.on{background:#fff;font-weight:700;box-shadow:var(--shadow)}
+.drop{border:2px dashed var(--teal);border-radius:12px;padding:16px;text-align:center;color:var(--teal);font-weight:700;background:var(--tealL)}
+#dropov{position:fixed;inset:0;z-index:90;background:rgba(31,45,56,.75);color:#fff;display:none;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+#dropov.on{display:flex}
+.err-up{color:var(--rose)}.err-dn{color:var(--build)}
 header .bk{font-size:12px;background:rgba(255,255,255,.16);padding:3px 8px;border-radius:99px;white-space:nowrap}
 main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:980px;margin:0 auto}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
@@ -122,7 +150,8 @@ table.rk{width:100%;border-collapse:collapse;font-size:13.5px}.rk th{font-size:1
 </style>
 </head>
 <body>
-<header><h1>估價紀錄．高雄行情</h1><span class="bk" id="bkBadge">尚未備份</span></header>
+<header><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2C3E4C"/><g fill="#EDE6D6"><rect x="13" y="36" width="6" height="15" rx="1"/><rect x="24" y="26" width="25" height="5.5" rx="1"/><path d="M36 15h6v31.5q0 4.5-4.5 4.5H29v-5.5h7z"/></g><path d="M11 31Q20 14 47 10" fill="none" stroke="#C9A46A" stroke-width="1.1" stroke-dasharray="1.2 2.8" stroke-linecap="round" opacity=".8"/><circle cx="13" cy="27.5" r="2.1" fill="none" stroke="#C9A46A" stroke-width="1.3"/><circle cx="24" cy="16.3" r="1.8" fill="#C9A46A" opacity=".6"/><circle cx="51.5" cy="10.5" r="3.6" fill="#E8B964"/></svg>
+<div class="tt"><h1>估價紀錄．高雄行情</h1><div class="mot">試 · 錯 · 校準 · 向上</div></div><span class="bk" id="bkBadge">尚未備份</span></header>
 <main>
   <section id="v-est"></section>
   <section id="v-ana" class="hide"></section>
@@ -137,11 +166,12 @@ table.rk{width:100%;border-collapse:collapse;font-size:13.5px}.rk th{font-size:1
   <button data-v="ana"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="3.5" height="9"/><rect x="10.25" y="6" width="3.5" height="14"/><rect x="16.5" y="13" width="3.5" height="7"/></svg>行情分析</button>
   <button data-v="comm"><svg viewBox="0 0 24 24"><path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-8l4 2v6M3 21h18"/></svg>社區</button>
   <button data-v="list"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>物件</button>
-  <button data-v="comp"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>實登</button>
+  <button data-v="comp"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>實登庫</button>
   <button data-v="data"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>資料</button>
 </nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<div id="tip"></div>
+<div id="tip"></div><div id="toast"></div><div id="dropov">放開以匯入實價登錄 PDF</div>
+<input type="file" id="pdf-file" accept="application/pdf,.pdf" multiple class="hide">
 
 <script>
 "use strict";
@@ -210,6 +240,162 @@ function enrich(r){
 let E = [], EC = []; function refresh(){ if(!DIRTY) return; E = S.records.map(enrich); EC = (S.comps||[]).map(enrichComp); DIRTY=false; }
 refresh();
 
+
+/* ====================== modal / toast / copy ====================== */
+let MODAL_H=false;
+function openModal(){ const m=$("#modal"); if(!m.classList.contains("on")){ m.classList.add("on"); document.body.classList.add("lock"); try{ history.pushState({zxm:1},""); MODAL_H=true; }catch(e){} } $("#sheet").scrollTop=0; }
+function hideModal(){ $("#modal").classList.remove("on"); document.body.classList.remove("lock"); }
+function closeModal(){ if(!$("#modal").classList.contains("on")) return; hideModal(); if(MODAL_H){ MODAL_H=false; try{ history.back(); }catch(e){} } }
+addEventListener("popstate",()=>{ if($("#modal").classList.contains("on")){ MODAL_H=false; hideModal(); } });
+addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+/* 統一的彈窗：標題＋動作鍵＋關閉 都在最上面 */
+function sheet(title, acts, body){ $("#sheet").innerHTML=`<div class="shd"><h3>${title}</h3><div class="acts">${acts||""}</div><button class="x" data-close aria-label="關閉">✕</button></div><div class="sbd">${body}</div>`; openModal(); }
+document.addEventListener("click",e=>{ if(e.target.closest("[data-close]")) closeModal(); });
+let _tt; function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove("on"),1800); }
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast("已複製"); }catch(e){ const a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); toast("已複製"); }catch(_){ alert("無法自動複製，請長按文字選取"); } a.remove(); } }
+const debounce=(fn,ms=140)=>{ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; };
+const trim2 = v => v==null||!isFinite(v) ? "—" : String(Math.round(v*100)/100);
+
+/* ====================== PDF 文字擷取（純前端、不連網） ====================== */
+const PDFX = (()=>{
+  const bin = u8 => { let s=""; for(let i=0;i<u8.length;i+=8192) s+=String.fromCharCode.apply(null, u8.subarray(i,i+8192)); return s; };
+  async function inflate(u8){
+    for(const fmt of ["deflate","deflate-raw"]){
+      try{
+        const src = fmt==="deflate-raw" ? u8.subarray(2) : u8;
+        const rd = new Blob([src]).stream().pipeThrough(new DecompressionStream(fmt)).getReader();
+        const parts=[]; let n=0;
+        try{ for(;;){ const {done,value}=await rd.read(); if(done) break; parts.push(value); n+=value.length; } }catch(e){ if(!n) throw e; }
+        const out=new Uint8Array(n); let o=0; for(const p of parts){ out.set(p,o); o+=p.length; } return out;
+      }catch(e){}
+    }
+    return new Uint8Array(0);
+  }
+  /* ---- 物件解析 ---- */
+  const WS=/[\0\t\n\f\r ]/, DL=/[()<>\[\]{}\/%]/;
+  function P(s,i){ this.s=s; this.i=i||0; }
+  P.prototype.ws=function(){ const s=this.s; for(;;){ while(this.i<s.length && WS.test(s[this.i])) this.i++; if(s[this.i]==="%"){ while(this.i<s.length && s[this.i]!=="\n" && s[this.i]!=="\r") this.i++; } else break; } };
+  P.prototype.tok=function(){ this.ws(); const s=this.s; if(this.i>=s.length) return null; const c=s[this.i];
+    if(c==="/"){ let j=++this.i; while(j<s.length && !WS.test(s[j]) && !DL.test(s[j])) j++; const n=s.slice(this.i,j).replace(/#([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))); this.i=j; return {t:"n",v:n}; }
+    if(c==="("){ let d=1, j=this.i+1, o=""; while(j<s.length && d>0){ const ch=s[j];
+        if(ch==="\\"){ const n=s[j+1]; const m={n:"\n",r:"\r",t:"\t",b:"\b",f:"\f","(":"(",")":")","\\":"\\"};
+          if(n in m){ o+=m[n]; j+=2; } else if(/[0-7]/.test(n)){ let k=j+1, oc=""; while(k<j+4 && /[0-7]/.test(s[k])) oc+=s[k++]; o+=String.fromCharCode(parseInt(oc,8)&255); j=k; }
+          else if(n==="\r"||n==="\n"){ j+=2; if(n==="\r"&&s[j]==="\n") j++; } else { o+=n; j+=2; } continue; }
+        if(ch==="(") d++; else if(ch===")"){ d--; if(!d) break; } o+=ch; j++; }
+      this.i=j+1; return {t:"s",v:o}; }
+    if(c==="<" && s[this.i+1]==="<"){ this.i+=2; return {t:"<<"}; }
+    if(c===">" && s[this.i+1]===">"){ this.i+=2; return {t:">>"}; }
+    if(c==="<"){ const j=s.indexOf(">",this.i); let h=s.slice(this.i+1,j).replace(/[^0-9a-f]/gi,""); if(h.length%2) h+="0"; let o=""; for(let k=0;k<h.length;k+=2) o+=String.fromCharCode(parseInt(h.substr(k,2),16)); this.i=j+1; return {t:"s",v:o,hex:true}; }
+    if(c==="["||c==="]"||c==="{"||c==="}"){ this.i++; return {t:c}; }
+    let j=this.i; while(j<s.length && !WS.test(s[j]) && !DL.test(s[j])) j++; if(j===this.i) j++;
+    const w=s.slice(this.i,j); this.i=j; if(/^[+\-]?(\d+\.?\d*|\.\d+)$/.test(w)) return {t:"#",v:+w}; return {t:"k",v:w}; };
+  P.prototype.val=function(tk){ tk=tk||this.tok(); if(!tk) return null;
+    if(tk.t==="#"){ const sv=this.i; const a=this.tok(), b=this.tok(); if(a&&b&&a.t==="#"&&b.t==="k"&&b.v==="R") return {ref:tk.v}; this.i=sv; return tk.v; }
+    if(tk.t==="n") return "/"+tk.v; if(tk.t==="s") return {str:tk.v};
+    if(tk.t==="["){ const a=[]; for(;;){ const t=this.tok(); if(!t||t.t==="]") break; a.push(this.val(t)); } return a; }
+    if(tk.t==="<<"){ const o={}; for(;;){ const t=this.tok(); if(!t||t.t===">>") break; if(t.t==="n") o[t.v]=this.val(); } return o; }
+    if(tk.t==="k") return tk.v==="true"?true:tk.v==="false"?false:tk.v==="null"?null:{kw:tk.v};
+    return null; };
+  async function load(buf){
+    const u8=new Uint8Array(buf), S=bin(u8), O={};
+    const re=/(\d+)\s+(\d+)\s+obj\b/g, hs=[]; let m; while((m=re.exec(S))) hs.push({n:+m[1], st:m.index, b:re.lastIndex});
+    hs.forEach((h,k)=>{ const end=k+1<hs.length?hs[k+1].st:S.length; O[h.n]={b:h.b, end}; });
+    const R=v=>{ let g=0; while(v&&v.ref!=null&&g++<20){ const o=getObj(v.ref); v=o?o.v:null; } return v; };
+    function getObj(n){ const o=O[n]; if(!o) return null; if(o.v!==undefined) return o;
+      if(o.inStm){ o.v=o.val; return o; }
+      const p=new P(S,o.b); o.v=p.val(); const sv=p.i; const t=p.tok();
+      if(t && t.t==="k" && t.v==="stream"){ let ds=p.i; if(S[ds]==="\r") ds++; if(S[ds]==="\n") ds++;
+        let L=o.v&&o.v.Length; if(L&&L.ref!=null){ const lo=O[L.ref]; L = lo ? new P(S,lo.b).val() : null; }
+        let de = (typeof L==="number" && ds+L<=S.length && S.slice(ds+L,ds+L+20).includes("endstream")) ? ds+L : S.indexOf("endstream",ds);
+        if(de<0) de=o.end; o.raw=u8.subarray(ds,de); } else p.i=sv;
+      return o; }
+    async function stream(o){ if(!o||!o.raw) return new Uint8Array(0); if(o.dec) return o.dec;
+      let f=o.v.Filter; f = Array.isArray(f)?f:(f?[f]:[]); let d=o.raw;
+      for(const x of f){ if(x==="/FlateDecode"||x==="/Fl") d=await inflate(d); else return new Uint8Array(0); }
+      o.dec=d; return d; }
+    // 物件串流 ObjStm
+    for(const n of Object.keys(O)){ const o=getObj(+n); if(o&&o.v&&o.v.Type==="/ObjStm"){ const d=bin(await stream(o)); const N=o.v.N, F=o.v.First; const hp=new P(d.slice(0,F)); const pairs=[];
+        for(let i=0;i<N;i++){ const a=hp.tok(), b=hp.tok(); if(!a||!b) break; pairs.push([a.v,b.v]); }
+        for(const [num,off] of pairs){ if(!O[num]||O[num].v===undefined){ const pp=new P(d,F+off); O[num]={inStm:true,val:pp.val()}; } } } }
+    return {O,R,getObj,stream};
+  }
+  /* ---- 字型 ---- */
+  const STD={space:" ",period:".",comma:",",colon:":",slash:"/",hyphen:"-",parenleft:"(",parenright:")",percent:"%",zero:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9"};
+  async function font(doc, fd){
+    const {R,stream,getObj}=doc; fd=R(fd)||{}; const F={bytes:1, map:null, w:{}, dw:1000, diff:{}};
+    if(fd.Subtype==="/Type0"){ F.bytes=2; const df=R((R(fd.DescendantFonts)||[])[0])||{}; F.dw=df.DW||1000; const W=R(df.W)||[];
+      for(let i=0;i<W.length;){ const a=W[i], b=R(W[i+1]); if(Array.isArray(b)){ b.forEach((w,k)=>F.w[a+k]=R(w)); i+=2; } else { for(let c=a;c<=b;c++) F.w[c]=R(W[i+2]); i+=3; } } }
+    else { const fc=fd.FirstChar||0; (R(fd.Widths)||[]).forEach((w,k)=>F.w[fc+k]=R(w)); F.dw = 500;
+      const enc=R(fd.Encoding); if(enc&&enc.Differences){ let c=0; for(const x of R(enc.Differences)){ if(typeof x==="number") c=x; else { F.diff[c++]=String(x).slice(1); } } } }
+    if(fd.ToUnicode && fd.ToUnicode.ref!=null){ const t=bin(await stream(getObj(fd.ToUnicode.ref))); F.map={};
+      const u16=h=>{ let o=""; for(let k=0;k+3<h.length;k+=4) o+=String.fromCharCode(parseInt(h.substr(k,4),16)); if(h.length===2) o=String.fromCharCode(parseInt(h,16)); return o; };
+      const cs=t.match(/begincodespacerange\s*<([0-9a-f]+)>/i); if(cs) F.bytes=cs[1].length/2;
+      for(const blk of t.match(/beginbfchar[\s\S]*?endbfchar/gi)||[]) for(const mm of blk.matchAll(/<([0-9a-f]+)>\s*<([0-9a-f]*)>/gi)) F.map[parseInt(mm[1],16)]=u16(mm[2]);
+      for(const blk of t.match(/beginbfrange[\s\S]*?endbfrange/gi)||[]){
+        for(const mm of blk.matchAll(/<([0-9a-f]+)>\s*<([0-9a-f]+)>\s*(?:<([0-9a-f]+)>|\[([^\]]*)\])/gi)){ const a=parseInt(mm[1],16), b=parseInt(mm[2],16);
+          if(mm[3]!=null){ const base=mm[3]; for(let c=a;c<=b&&c-a<65536;c++){ const last=parseInt(base.slice(-4),16)+(c-a); F.map[c]=u16(base.slice(0,-4)+last.toString(16).padStart(4,"0")); } }
+          else { const arr=[...mm[4].matchAll(/<([0-9a-f]+)>/gi)].map(x=>x[1]); for(let c=a;c<=b;c++) if(arr[c-a]) F.map[c]=u16(arr[c-a]); } } } }
+    F.dec = s => { const out=[]; for(let i=0;i<s.length;i+=F.bytes){ let c=0; for(let k=0;k<F.bytes;k++) c=c*256+(s.charCodeAt(i+k)||0);
+        let ch = F.map&&F.map[c]!=null ? F.map[c] : F.diff[c]&&STD[F.diff[c]]!=null ? STD[F.diff[c]] : (F.bytes===1 && c>=32 && c<127 ? String.fromCharCode(c) : "");
+        out.push({ch, w:(F.w[c]!=null?F.w[c]:F.dw)/1000, sp:F.bytes===1&&c===32}); } return out; };
+    return F;
+  }
+  /* ---- 內容串流 ---- */
+  const mul=(a,b)=>[a[0]*b[0]+a[1]*b[2], a[0]*b[1]+a[1]*b[3], a[2]*b[0]+a[3]*b[2], a[2]*b[1]+a[3]*b[3], a[4]*b[0]+a[5]*b[2]+b[4], a[4]*b[1]+a[5]*b[3]+b[5]];
+  async function runContent(doc, data, res, ctm0, runs, depth){
+    const {R,stream,getObj}=doc; res=R(res)||{}; const fonts=R(res.Font)||{}, xo=R(res.XObject)||{}; const FC={};
+    const p=new P(data); let st=[], ctm=ctm0.slice(), stack=[], tm=[1,0,0,1,0,0], tlm=tm.slice(), f=null, fs=1, Tc=0, Tw=0, Th=1, TL=0, rise=0;
+    const show=(str)=>{ if(!f) return; const gl=f.dec(str); let x0=null, y0=null, sz=0, txt="";
+      for(const g of gl){ const trm=mul([fs*Th,0,0,fs,0,rise], mul(tm,ctm));
+        if(x0==null){ x0=trm[4]; y0=trm[5]; sz=Math.hypot(trm[2],trm[3]); }
+        txt+=g.ch; const tx=(g.w*fs+Tc+(g.sp?Tw:0))*Th; tm=mul([1,0,0,1,tx,0],tm); }
+      if(x0!=null && txt){ const e=mul([fs*Th,0,0,fs,0,rise], mul(tm,ctm)); runs.push({x:x0, y:y0, x2:e[4], s:sz||fs, t:txt}); } };
+    for(;;){ const tk=p.tok(); if(!tk) break;
+      if(tk.t!=="k"){ if(tk.t==="["||tk.t==="<<"){ st.push(p.val(tk)); } else st.push(tk.t==="#"?tk.v:tk.t==="n"?"/"+tk.v:tk.t==="s"?{str:tk.v}:null); continue; }
+      const op=tk.v, a=st; st=[];
+      switch(op){
+        case "q": stack.push(ctm.slice()); break; case "Q": ctm=stack.pop()||ctm0.slice(); break;
+        case "cm": ctm=mul(a.slice(-6),ctm); break;
+        case "BT": tm=[1,0,0,1,0,0]; tlm=tm.slice(); break;
+        case "Tf": { const nm=String(a[0]).slice(1); fs=a[1]; if(!FC[nm]) FC[nm]=await font(doc, fonts[nm]); f=FC[nm]; break; }
+        case "Tm": tm=a.slice(-6); tlm=tm.slice(); break;
+        case "Td": tlm=mul([1,0,0,1,a[0],a[1]],tlm); tm=tlm.slice(); break;
+        case "TD": TL=-a[1]; tlm=mul([1,0,0,1,a[0],a[1]],tlm); tm=tlm.slice(); break;
+        case "T*": tlm=mul([1,0,0,1,0,-TL],tlm); tm=tlm.slice(); break;
+        case "TL": TL=a[0]; break; case "Tc": Tc=a[0]; break; case "Tw": Tw=a[0]; break; case "Tz": Th=a[0]/100; break; case "Ts": rise=a[0]; break;
+        case "Tj": if(a[0]&&a[0].str!=null) show(a[0].str); break;
+        case "'": tlm=mul([1,0,0,1,0,-TL],tlm); tm=tlm.slice(); if(a[0]) show(a[0].str); break;
+        case '"': Tw=a[0]; Tc=a[1]; tlm=mul([1,0,0,1,0,-TL],tlm); tm=tlm.slice(); if(a[2]) show(a[2].str); break;
+        case "TJ": for(const e of (a[0]||[])){ if(typeof e==="number") tm=mul([1,0,0,1,-e/1000*fs*Th,0],tm); else if(e&&e.str!=null) show(e.str); } break;
+        case "Do": { const nm=String(a[0]).slice(1); const ref=xo[nm]; if(ref&&ref.ref!=null&&depth<4){ const o=getObj(ref.ref); if(o&&o.v&&o.v.Subtype==="/Form"){
+            const d=bin(await stream(o)); await runContent(doc, d, o.v.Resources||res, mul(o.v.Matrix||[1,0,0,1,0,0],ctm), runs, depth+1); } } break; }
+        case "BI": { const j=data.indexOf("EI",p.i); p.i=j<0?data.length:j+2; break; }
+      }
+    }
+  }
+  function lines(runs){
+    runs=runs.filter(r=>r.t.trim()); runs.sort((a,b)=>b.y-a.y||a.x-b.x); const L=[];
+    for(const r of runs){ const l=L.find(l=>Math.abs(l.y-r.y)<Math.max(1.5,Math.min(l.s,r.s)*0.45)); if(l){ l.r.push(r); l.s=Math.max(l.s,r.s); } else L.push({y:r.y,s:r.s,r:[r]}); }
+    L.sort((a,b)=>b.y-a.y);
+    return L.map(l=>{ l.r.sort((a,b)=>a.x-b.x); let o="", end=null;
+      for(const r of l.r){ if(end!=null && r.x-end > Math.min(r.s,l.s)*0.3) o+=" "; o+=r.t; end=Math.max(end??-1e9, r.x2); } return o; }).join("\n");
+  }
+  async function text(buf){
+    const doc=await load(buf); const {R,getObj,stream}=doc;
+    let root=null; for(const n of Object.keys(doc.O)){ const o=getObj(+n); if(o&&o.v&&o.v.Type==="/Catalog"){ root=R(o.v.Pages); break; } }
+    const pages=[]; const walk=(node,res,d)=>{ node=R(node); if(!node||d>30) return; const r=node.Resources||res;
+      if(node.Type==="/Pages"||node.Kids){ for(const k of R(node.Kids)||[]) walk(k,r,d+1); } else pages.push({node,res:r}); };
+    if(root) walk(root,null,0);
+    if(!pages.length) for(const n of Object.keys(doc.O).map(Number).sort((a,b)=>a-b)){ const o=getObj(n); if(o&&o.v&&o.v.Type==="/Page") pages.push({node:o.v,res:o.v.Resources}); }
+    const out=[];
+    for(const pg of pages){ let cs=R(pg.node.Contents); cs=Array.isArray(cs)?cs:[pg.node.Contents]; let d="";
+      for(const c of cs){ if(c&&c.ref!=null) d+=bin(await stream(getObj(c.ref)))+"\n"; }
+      const runs=[]; await runContent(doc, d, pg.res, [1,0,0,1,0,0], runs, 0); out.push(lines(runs)); }
+    return out.join("\n\n").normalize("NFKC");
+  }
+  return {text};
+})();
+
 /* ====================== tooltip ====================== */
 const tip = $("#tip");
 document.addEventListener("click", e=>{
@@ -241,9 +427,9 @@ function show(v){ VIEW=v; document.querySelectorAll("nav.tabs button").forEach(b
   requestAnimationFrame(()=>setTimeout(()=>{ if(VIEW===v){ render(); scrollTo(0,0); } },0)); }
 function render(){ refresh(); ({est:renderEst,ana:renderAna,comm:renderComm,list:renderList,comp:renderComp,data:renderData})[VIEW](); RC[VIEW]=VER; badge(); }
 function badge(){ const b=$("#bkBadge"); const t=S.meta.lastBackup;
-  if(!S.records.length){ b.textContent="0 筆"; return; }
-  if(!t){ b.textContent=`${S.records.length} 筆．未備份`; b.style.background="rgba(233,207,201,.35)"; return; }
-  const d=Math.floor((Date.now()-t)/864e5); b.textContent=`${S.records.length} 筆．${d===0?"今天":d+" 天前"}備份`;
+  if(!S.records.length && !(S.comps||[]).length){ b.textContent="0 筆"; return; }
+  if(!t){ b.textContent=`${S.records.length+(S.comps||[]).length} 筆．未備份`; b.style.background="rgba(233,207,201,.35)"; return; }
+  const d=Math.floor((Date.now()-t)/864e5); b.textContent=`${S.records.length+(S.comps||[]).length} 筆．${d===0?"今天":d+" 天前"}備份`;
   b.style.background = d>14 ? "rgba(233,207,201,.35)" : "rgba(255,255,255,.16)"; }
 const emptyMsg = `<div class="card empty">還沒有物件資料。<br>到「資料」匯入，或到「物件」按右下角 ＋ 新增。</div>`;
 const districts = () => [...new Set([...Object.keys(S.zones), ...E.map(r=>r.district)])].filter(d=>d&&d!=="未知");
@@ -299,6 +485,7 @@ function estOut(){
       <div class="kpi hl"><div class="t">參考單價</div><div class="v">${fmt(ref)}</div><div class="s">${refS}</div></div>
     </div>
     ${warn?`<div class="warn-line">${warn}</div>`:""}
+    ${(()=>{ const cb=calibFor(EST.district); return cb?`<div class="ok-line" style="background:var(--amberL);color:var(--amber)">試誤校準：你${cb.d?"在"+esc(EST.district):"整體"}的估價平均比之後實登${cb.v>=0?"高":"低"} ${fmt(Math.abs(cb.v*100),1)}%（${cb.n} 件）${ref!=null?`→ 校準後參考單價約 <b>${fmt(ref/(1+cb.v))}</b>`:""}</div>`:""; })()}
     <p class="note" style="margin:10px 0 0">${esc(EST.district)}屬於「${esc(zone)}」生活圈；全區${EST.kind}單價中位數 <b>${fmt(dm)}</b>（${allD.length} 件）。</p>
   </div>
   <div class="card"><h2>相似物件</h2><p class="sub">依屋齡接近程度排序；點一下可查看或修改</p>
@@ -308,6 +495,7 @@ function estOut(){
   ${roadCard(EST.district, EST.kind)}
   ${ageBarsCard(EST.district, EST.kind)}`;
   out.querySelectorAll(".case[data-id]").forEach(c=>c.onclick=()=>viewRec(c.dataset.id));
+  const ep=$("#e-pick"); if(ep) ep.onclick=()=>{ setSel(true); ep.textContent="勾選中"; toast("點實登案例勾選，再按下方「產生估價」"); };
   const es=$("#e-src"); if(es) es.onclick=()=>showSrc(`${EST.district} 相似物件的實登佐證`, m.filter(r=>r.comps&&r.comps.length).map(r=>({head:`${esc(r.addr||"")}　<span class="note">本案 ${fmt(r.P)}${r.lo!=null?`．區間 ${fmt(r.lo)}～${fmt(r.hi)}`:""}</span>`, note:r.rangeNote, comps:r.comps})));
 }
 function compMatchCard(age, span, minY){
@@ -315,7 +503,7 @@ function compMatchCard(age, span, minY){
      && (EST.kind==="地坪" || age==null || (c.A!=null && Math.abs(c.A-age)<=span)) && (!EST.type || c.type===EST.type));
   if(!EC.some(c=>c.district===EST.district)) return "";
   const P=cm.map(c=>c.P);
-  return `<div class="card"><h2>實登成交（${esc(EST.district)}）</h2><p class="sub">同類型、屋齡 ±${span} 年；扣除車位後的每建坪單價</p>
+  return `<div class="card"><div class="sec-h"><h2>實登成交（${esc(EST.district)}）</h2>${cm.length?`<button class="tog" id="e-pick">${SELMODE?"勾選中":"勾選試算"}</button>`:""}</div><p class="sub">同類型、屋齡 ±${span} 年；扣除車位後的每建坪單價</p>
    ${cm.length?`<div class="grid3"><div class="kpi"><div class="t">筆數</div><div class="v">${cm.length}</div><div class="s">筆</div></div>
    <div class="kpi"><div class="t">中位數</div><div class="v">${fmt(median(P))}</div><div class="s">仟元／坪</div></div>
    <div class="kpi"><div class="t">範圍</div><div class="v" style="font-size:16px">${fmt(Math.min(...P))}～${fmt(Math.max(...P))}</div><div class="s">最低～最高</div></div></div>
@@ -525,6 +713,7 @@ function anaBody(rows,P,byD,byZ,kc,base){
     </div>
     ${ins.length?`<hr class="s"><ul class="insight">${ins.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
   </div>
+  ${isB?calibCard():""}
 
   <div class="card"><div class="sec-h"><h2>各區行情</h2><button class="tog" data-toggle="tb-d">看表格</button></div>
     <p class="sub">${ANA.src!=="mine"?"實登單價為扣除車位後的每建坪單價。":""}依單價中位數排序。圓點＝中位數，淡色長條＝中間一半（4 件以上），細線＝最低到最高。點一下看明細。</p>
@@ -619,19 +808,16 @@ function compHTML(c){
 }
 function showSrc(title, groups){
   const n = groups.reduce((t,g)=>t+(g.comps||[]).length,0);
-  $("#sheet").innerHTML = `<h3>${esc(title)}</h3><p class="note">${n} 筆佐證</p>` + groups.map(g=>`
+  sheet(esc(title), "", `<p class="note" style="margin-top:0">${n} 筆佐證</p>` + groups.map(g=>`
     ${g.head?`<div style="font-weight:700;margin:12px 0 6px;color:var(--slate)">${g.head}</div>`:""}
     ${g.note?`<p class="note" style="background:var(--amberL);padding:8px 10px;border-radius:8px;color:var(--ink2)">${esc(g.note)}</p>`:""}
-    ${(g.comps||[]).map(compHTML).join("")||`<div class="empty">這筆物件沒有佐證資料</div>`}`).join("") +
-    `<button class="btn sec block" style="margin-top:10px" onclick="closeModal()">關閉</button>`;
-  $("#modal").classList.add("on");
+    ${(g.comps||[]).map(compHTML).join("")||`<div class="empty">這筆物件沒有佐證資料</div>`}`).join(""));
 }
 document.addEventListener("click", e=>{
   const b = e.target.closest("[data-src]"); if(!b) return; e.stopPropagation();
   const r = S.records.find(x=>x.id===b.dataset.src); if(!r) return;
   showSrc("實登佐證", [{head:esc(r.addr||""), note:r.rangeNote, comps:r.comps}]);
 }, true);
-
 
 /* ====================== 實登資料庫 ====================== */
 const FW = s => String(s||"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
@@ -641,20 +827,45 @@ function cn2n(t){ t=FW(String(t||"")).trim(); if(/^\d+$/.test(t)) return +t; con
 const compKey = c => normAddr(c.addr)+"|"+String(c.date||"").split("/").slice(0,2).map(x=>String(+x)).join("/");
 function mapType(bt, tf){ bt=String(bt||""); if(/透天/.test(bt)) return "透天"; if(/店面|店鋪/.test(bt)) return "店面"; if(/公寓/.test(bt)) return "公寓";
   if(/華廈/.test(bt)) return "華廈"; if(/大樓/.test(bt)) return "大樓"; if(/土地/.test(bt)) return "土地"; if(tf) return tf>=11?"大樓":tf>=6?"華廈":"公寓"; return ""; }
-function parkDefault(district){
-  const own = E.filter(r=>r.district===district && r.PK>0).map(r=>r.PK*10);
-  const cs = EC.filter(c=>c.district===district && c.parkGiven && c.parkPrice>0).map(c=>c.parkPrice);
-  const all=[...own,...cs]; if(all.length) return Math.round(median(all)/10)*10;
-  const g=[...E.filter(r=>r.PK>0).map(r=>r.PK*10)]; return g.length? Math.round(median(g)/10)*10 : 1500; }
+
+/* ---- 車位資料庫與估算 ---- */
+const PARK_T = "坡道平面|坡道機械|升降平面|升降機械|塔式車位|一樓平面|其他";
+const parkClass = t => /機械|塔式/.test(t||"") ? "機械" : "平面";
+let PPV=-1, PP=[];
+function poolItem(c){ const pa=parseAddr(c.addr); const k=c.parkCount>1?c.parkCount:1;
+  return {key:compKey(c), cid:c.id, src:"實登", price:c.parkPrice/k, district:c.district||pa.district||"", road:pa.road||"", community:c.community||"", type:c.parkType||"", cls:parkClass(c.parkType),
+    bf:c.parkFloor?num(String(c.parkFloor).replace(/\D/g,"")):null, date:c.date||"", addr:c.addr||"", only:!!c.parkOnly}; }
+function parkPool(){
+  refresh(); if(PPV===VER) return PP; PP=[];
+  for(const c of S.comps||[]) if(c.parkGiven && c.parkPrice>0) PP.push(poolItem(c));
+  for(const r of E) if(r.PK>0) PP.push({key:"R"+r.id, src:"我的估價", price:r.PK*10, district:r.district, road:r.road||"", community:commKey(r), type:"", cls:"平面", bf:null, date:r.date||String(r.year||""), addr:r.addr||""});
+  PPV=VER; return PP;
+}
+function parkEstimate(c, extra){
+  const pa=parseAddr(c.addr), d=c.district||pa.district||"", road=pa.road||"", cm=c.community||"", cls=parkClass(c.parkType);
+  const bf=c.parkFloor?num(String(c.parkFloor).replace(/\D/g,"")):null, me=c.addr?compKey(c):"", zone=S.zones[d];
+  const pool=parkPool().concat(extra||[]).filter(p=>p.key!==me);
+  const L=[["同社區",p=>cm&&p.community===cm,1],["鄰近路段",p=>road&&p.district===d&&p.road===road,1],["同區",p=>d&&p.district===d,2],["同生活圈",p=>zone&&S.zones[p.district]===zone,2],["全市",()=>true,1]];
+  for(const [lv,fn,min] of L){ let s=pool.filter(fn); if(s.length<min) continue;
+    const sc=s.filter(p=>p.cls===cls); if(sc.length>=min) s=sc;
+    if(bf!=null){ const sf=s.filter(p=>p.bf!=null&&Math.abs(p.bf-bf)<=1); if(sf.length>=Math.max(min,2)) s=sf; }
+    s=s.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date),undefined,{numeric:true})).slice(0,12);
+    const price=Math.round(median(s.map(p=>p.price))/50)*50;
+    return {price, lv, n:s.length, samples:s, label:(s.every(p=>p.src==="實登")?"參佐實價登錄":"參佐")+lv+"車位"};
+  }
+  return {price:1500, lv:"", n:0, samples:[], label:"暫估車位價格"};
+}
 function calcComp(c){
+  if(c.parkOnly){ c.unit=null; return c; }
   if(c.basis==="地坪" || c.landOnly){ if(c.total!=null && c.land) c.unit = Math.round((c.total-(c.adj||0))/c.land); return c; }
-  if(c.src==="實價登錄" && c.from==="paste"){
+  if(c.src==="實價登錄" && (c.from==="paste"||c.from==="pdf")){
     const park = c.parkCount>0 ? (c.parkPrice||0) : 0, parea = c.parkCount>0 ? (c.parkArea||0) : 0;
     c.bld = c.area!=null ? Math.round((c.area-parea)*100)/100 : c.bld;
     if(c.total!=null && c.bld>0) c.unit = Math.round((c.total-park-(c.adj||0))/c.bld);
   }
   return c;
 }
+function applyParkEst(c){ if(c.parkCount>0 && !c.parkGiven){ const e=parkEstimate(c); c.parkPrice=e.price*(c.parkCount||1); c.parkAssumed=true; c.parkBasis=e.label; c.parkN=e.n; } return calcComp(c); }
 function upsertComp(c){
   if(!S.comps) S.comps=[]; const k=compKey(c);
   const ex=S.comps.find(x=>compKey(x)===k);
@@ -663,130 +874,305 @@ function upsertComp(c){
 }
 function enrichComp(c){
   const pa=parseAddr(c.addr); const district=c.district||pa.district||"未知";
-  const ym=rocYear(String(c.date||"").replace(/\//g,"/")); const dm=String(c.date||"").match(/^(\d{2,3})\/(\d{1,2})/);
-  const y = dm? +dm[1] : null, mo = dm? +dm[2] : null;
+  const dm=String(c.date||"").match(/^(\d{2,3})\/(\d{1,2})/); const y = dm? +dm[1] : null, mo = dm? +dm[2] : null;
   return {id:c.id, isComp:true, addr:c.addr, community:c.community||"", district, road:pa.road, zone:S.zones[district]||(district==="未知"?"未知":"其他／外縣市"),
-    kind:c.basis==="地坪"||c.landOnly?"地坪":"建坪", P:c.unit??null, A:c.age??null, I:c.bld??null, PK:c.parkGiven&&c.parkPrice? c.parkPrice/10 : null,
+    kind:c.parkOnly?"車位":(c.basis==="地坪"||c.landOnly?"地坪":"建坪"), P:c.unit??null, A:c.age??null, I:c.bld??null, PK:c.parkGiven&&c.parkPrice? c.parkPrice/10/(c.parkCount>1?c.parkCount:1) : null,
     F:c.floor??null, TF:c.tfloor??null, type:c.type||mapType(c.btype,c.tfloor), year:y, q:(y&&mo)?`${y}Q${Math.ceil(mo/3)}`:"", pos:null, lo:null, hi:null, src:c.src, date:c.date, raw:c};
 }
-function parseRealPrice(text){
-  text = FW(String(text||"")).replace(/\r/g,"");
+const RP_LABS = /^(地段位置或門牌|社區名稱|交易標的|交易日期|交易總價|交易單價約|交易總面積|主建物佔比|交易棟筆數|建物型態|屋齡|建物現況格局|主要用途|車位交易總價|樓別\/樓高|管理組織|有無電梯|備註|交易明細)/;
+function parseRealPrice(text, from){
+  text = FW(String(text||"")).normalize("NFKC").replace(/\r/g,"");
   const parts = text.split(/(?=地段位置或門牌)/).filter(t=>/地段位置或門牌/.test(t));
   return parts.map(t=>{
     const g=(re,i=1)=>{ const m=t.match(re); return m?m[i].trim():null; };
-    const lab = l => new RegExp(l+"\\s*[:：]?\\s*\\n?\\s*([^\\n\\t]+)");
-    const c={src:"實價登錄", from:"paste"};
-    c.addr = (g(lab("地段位置或門牌"))||"").replace(/\s/g,"");
-    c.community = g(lab("社區名稱")); if(c.community && /^(交易標的|無|-)/.test(c.community)) c.community=null;
-    c.target = g(lab("交易標的"));
+    const lab = l => { const v=g(new RegExp(l+"\\s*[:：]?[ \\t]*\\n?\\s*([^\\n\\t]+)")); return v && !RP_LABS.test(v) ? v : null; };
+    const c={src:"實價登錄", from:from||"paste"};
+    c.addr = (lab("地段位置或門牌")||"").replace(/\s/g,"");
+    c.community = lab("社區名稱"); if(c.community && /^(無|-|－)$/.test(c.community)) c.community=null;
+    c.target = lab("交易標的");
     c.date = g(/交易日期\s*[:：]?\s*\n?\s*(\d{2,3}\/\d{1,2}\/\d{1,2})/);
     const tot = g(/交易總價\s*[:：]?\s*\n?\s*([\d,]+)/); c.total = tot? Math.round(+tot.replace(/,/g,"")/1000) : null;
     const ru = g(/交易單價約\s*[:：]?\s*\n?\s*([\d,]+)/); c.unitRaw = ru? Math.round(+ru.replace(/,/g,"")/1000) : null;
     c.area = N_(g(/交易總面積\s*[:：]?\s*\n?\s*([\d.]+)/));
     c.mainPct = N_(g(/主建物佔比[^:：\n]*[:：]?\s*\n?\s*([\d.]+)/));
-    const cnt = t.match(/車位\s*[:：]?\s*\n?\s*(\d+)\s*\n?\s*個/); c.parkCount = cnt? +cnt[1] : (/車位/.test(c.target||"")?1:0);
-    c.btype = g(lab("建物型態"));
-    c.age = N_(g(/屋齡\s*[:：]?\s*\n?\s*([\d.]+)/));
-    c.layout = g(lab("建物現況格局")); c.use = g(lab("主要用途"));
-    const pp = g(/車位交易總價\s*[:：]?\s*\n?\s*([\d,]+)/); c.parkGiven = !!(pp && +pp.replace(/,/g,"")>0); c.parkPrice = c.parkGiven? Math.round(+pp.replace(/,/g,"")/1000) : null;
+    c.btype = lab("建物型態");
+    c.age = N_(g(/屋齡\s*[:：]?[ \t]*\n?\s*([\d.]+)/));
+    c.layout = lab("建物現況格局"); c.use = lab("主要用途");
     const fl = t.match(/樓別\/樓高\s*[:：]?\s*\n?\s*([^\n\/]+)\/([^\n]+)/);
     if(fl){ c.floor = cn2n(fl[1].replace(/[層樓\s]/g,"").replace(/,.*/,"")); c.tfloor = cn2n(fl[2].replace(/[層樓\s]/g,"")); }
-    c.note = g(lab("備註"));
+    c.note = lab("備註");
     c.zoning = g(/(?:都市|非都市)\s*[:：]\s*([^\s\n\t]+)/);
     const bm = t.match(/(?<![\d\/])(\d{2,3})\/(\d{1,2})(?![\d\/])/g); if(bm){ const b=bm.find(x=>x!==(c.date||"").split("/").slice(0,2).join("/")) || bm[0]; c.built=b; }
+    if(c.age==null && c.built && c.date){ const a=+c.date.split("/")[0]-+c.built.split("/")[0]; if(a>=0&&a<100) c.age=a; }
     c.mainArea = N_(g(/主建物\s*\n?\s*([\d.]+)\s*\n?\s*坪/)); c.balcony = N_(g(/陽台\s*\n?\s*([\d.]+)\s*\n?\s*坪/));
-    c.parkType = g(/(坡道平面|坡道機械|升降平面|升降機械|塔式車位|一樓平面|其他)/);
-    c.parkArea = N_(g(/(?:坡道平面|坡道機械|升降平面|升降機械|塔式車位|一樓平面)[^\d]*?([\d.]+)\s*坪/));
-    const pf = g(/地下\s*([一二三四五六七八九十\d]+)\s*樓/); c.parkFloor = pf? "B"+cn2n(pf) : null;
     c.land = N_(g(/([\d.]+)\s*坪\s*持分/)) ?? N_(g(/土地移轉面積[^\d]*([\d.]+)/));
+    // 構造（直式表格文字會被拆開，去掉空白後再比對）
+    const tx=t.replace(/\s/g,"");
+    c.struct = /鋼.{0,40}骨.{0,60}鋼.{0,40}筋/.test(tx)?"SRC" : /鋼.{0,40}骨/.test(tx)?"SC" : /鋼.{0,40}筋.{0,40}混.{0,40}凝/.test(tx)?"RC" : /加.{0,40}強.{0,40}磚/.test(tx)?"加強磚" : /磚.{0,3}造/.test(tx)?"磚" : null;
+    // 車位：表頭 + 車位資料表
+    const cnt = t.match(/車位\s*[:：]?\s*\n?\s*(\d+)\s*\n?\s*個/);
+    const ti = t.search(/車位類別/); const tbl = ti>=0 ? t.slice(ti) : "";
+    const pk = [...tbl.matchAll(new RegExp("("+PARK_T+")[ \\t]*([\\d,]{5,})?[ \\t]*([\\d.]+)\\s*坪[ \\t]*([^\\n]*)","g"))].map(m=>({type:m[1], price:m[2]?Math.round(+m[2].replace(/,/g,"")/1000):null, area:+m[3],
+      floor:(()=>{ const f=(m[4]||"").match(/地下\s*([一二三四五六七八九十\d]+)\s*樓/); return f?"B"+cn2n(f[1]):/一樓|地面/.test(m[4]||"")?"1F":null; })()}));
+    c.parkOnly = /^車位$/.test(c.target||"");
+    c.parkCount = cnt? +cnt[1] : pk.length || (/車位/.test(c.target||"")?1:0);
+    c.parkType = pk[0]?pk[0].type:(g(new RegExp("("+PARK_T+")"))||null);
+    c.parkArea = pk.length ? Math.round(pk.reduce((s,x)=>s+x.area,0)*100)/100 : null;
+    c.parkFloor = pk[0]&&pk[0].floor ? pk[0].floor : (()=>{ const f=g(/地下\s*([一二三四五六七八九十\d]+)\s*樓/); return f?"B"+cn2n(f):null; })();
+    const pp = g(/車位交易總價\s*[:：]?[ \t]*([\d,]+)/); let pv = pp? Math.round(+pp.replace(/,/g,"")/1000) : 0;
+    if(!pv && pk.length && pk.every(x=>x.price>0)) pv = pk.reduce((s,x)=>s+x.price,0);
+    c.parkGiven = pv>0; c.parkPrice = c.parkGiven? pv : null; c.parkBasis = c.parkGiven ? "實價登錄車位價格" : null;
+    if(c.parkOnly){ c.parkGiven = c.total>0; c.parkPrice = c.total; c.parkBasis="實價登錄車位單獨交易"; if(!c.parkCount) c.parkCount=1; }
     c.landOnly = /^土地$/.test(c.target||"");
-    c.type = mapType(c.btype, c.tfloor);
+    c.type = c.parkOnly ? "" : mapType(c.btype, c.tfloor);
     c.hasFurniture = /傢俱|家俱|家具|設備/.test(c.note||"");
     c.adj = 0;
     const pa = parseAddr(c.addr); c.district = pa.district || null;
-    if(c.parkCount>0 && !c.parkGiven){ c.parkPrice = parkDefault(c.district); c.parkAssumed = true; }
-    return calcComp(c);
+    return c.parkOnly ? c : applyParkEst(c);
   });
 }
+
+/* ---- 估價報告段落 ---- */
+function shortAddr(a){ a=FW(a||"").replace(/\s/g,"").replace(/^[\u4e00-\u9fa5]{2}[市縣]/,""); const k=a.indexOf("號"); return k>0 && !/地號/.test(a) ? a.slice(0,k+1) : a; }
+function bldDesc(c){ const tf=c.tfloor, f=c.floor, ty=c.type||mapType(c.btype,tf);
+  if(ty==="透天") return `${tf?tf+"層":""}透天`;
+  const nm = ty==="大樓"?"電梯大樓":ty==="華廈"?"電梯華廈":ty==="公寓"?"公寓":ty==="店面"?"店面":"建物";
+  return `${tf?tf+"層":""}${nm}${f?`第${f}層`:""}`; }
+function reportLine(c, i){
+  const no = i!=null ? `（${i}）` : "";
+  if(c.from==="report" && c.raw) return no + c.raw.replace(/^\s*[（(]\s*\d+\s*[）)]\s*/,"");
+  const src = c.src==="聯徵鑑價" ? "聯徵中心不動產鑑價" : "內政部不動產交易實價登錄";
+  const ym = String(c.date||"").match(/^(\d{2,3})\/(\d{1,2})/); const when = ym? `${+ym[1]}年${+ym[2]}月成交` : "";
+  if(c.parkOnly) return `${no}${src}：${when}，${shortAddr(c.addr)}${c.community?`（${c.community}）`:""}，${c.parkFloor||""}${c.parkType||""}車位${c.parkCount>1?c.parkCount+"個":""}，成交總價${fmt(c.total)}仟元。`;
+  if(c.landOnly) return `${no}${src}：${[when, shortAddr(c.addr), `土地${trim2(c.land)}坪${c.zoning?`（${c.zoning}）`:""}`, `成交總價${fmt(c.total)}仟元${c.adj?`，扣除其他${fmt(c.adj)}仟元後`:""}`].filter(Boolean).join("，")}，每地坪成交單價約${fmt(c.unit)}仟元。`;
+  const pk = c.parkCount>0;
+  const parts=[when, `${shortAddr(c.addr)}物件`, `${c.struct?c.struct+"造":""}${bldDesc(c)}`];
+  if(c.land!=null) parts.push(`土地${trim2(c.land)}坪`);
+  if(c.bld!=null) parts.push(`建物${trim2(c.bld)}坪${pk?`(不含${c.parkFloor||""}${c.parkType||""}車位${c.parkCount>1?c.parkCount+"個":""}${c.parkArea?trim2(c.parkArea)+"坪":""})`:""}`);
+  if(c.age!=null) parts.push(`屋齡約${Math.round(c.age)}年`);
+  const ded=[]; if(pk && c.parkPrice) ded.push(`車位${fmt(c.parkPrice)}仟元(${c.parkBasis||(c.parkAssumed?"參佐實價登錄鄰近路段車位":"實價登錄車位價格")})`);
+  if(c.adj) ded.push(`${c.hasFurniture?"傢俱設備":"其他"}${fmt(c.adj)}仟元`);
+  parts.push(`成交總價${fmt(c.total)}仟元${ded.length?`，扣除${ded.join("及")}後`:""}，每建坪成交單價約${fmt(c.unit)}仟元。`);
+  return `${no}${src}：${parts.filter(Boolean).join("，")}`;
+}
+
 function compCard(c){
   const r = enrichComp(c);
-  return `<div class="case" data-cid="${c.id}"><div class="p">${fmt(c.unit)}<small>每${c.basis==="地坪"||c.landOnly?"地坪":"建坪"}仟元${c.unitRaw&&c.unitRaw!==c.unit?`．公告 ${fmt(c.unitRaw)}`:""}</small></div>
-   <div class="a"><span class="tag ${c.src==="聯徵鑑價"?"l":"b"}">${esc(c.src||"")}</span>${esc(c.date||"")}${c.community?"．"+esc(c.community):""}</div>
+  const unitLab = c.parkOnly ? "仟元．車位" : `每${c.basis==="地坪"||c.landOnly?"地坪":"建坪"}仟元${c.unitRaw&&c.unitRaw!==c.unit?`．公告 ${fmt(c.unitRaw)}`:""}`;
+  return `<div class="case${SEL.has(c.id)?" picked":""}" data-cid="${c.id}"><span class="ck"></span><div class="p">${fmt(c.parkOnly?c.total:c.unit)}<small>${unitLab}</small></div>
+   <div class="a"><span class="tag ${c.src==="聯徵鑑價"?"l":"b"}">${c.parkOnly?"車位":esc(c.src||"")}</span>${esc(c.date||"")}${c.community?"．"+esc(c.community):""}</div>
    <div class="a" style="font-weight:600;font-size:13.5px">${esc(c.addr||"")}</div>
-   <div class="m">${esc([r.type, c.floor&&c.tfloor?`${c.floor}/${c.tfloor}F`:"", c.age!=null?`屋齡 ${c.age} 年`:"", c.bld!=null?`建物 ${fmt(c.bld,2)} 坪`:"", c.total!=null?`總價 ${fmt(c.total)}`:""].filter(Boolean).join("．"))}
-   ${c.parkCount>0||c.park?`<br>車位 ${c.parkType?esc(c.parkType)+" ":""}${c.parkFloor||""} ${c.parkPrice!=null?fmt(c.parkPrice)+" 仟元"+(c.parkAssumed?"（估）":""):c.park?fmt(c.park)+" 仟元":""}`:""}${c.hasFurniture?` <span class="tag" style="background:var(--amberL);color:var(--amber)">含傢俱</span>`:""}</div></div>`;
+   <div class="m">${esc([r.type, c.floor&&c.tfloor?`${c.floor}/${c.tfloor}F`:"", c.age!=null?`屋齡 ${c.age} 年`:"", c.bld!=null&&!c.parkOnly?`建物 ${fmt(c.bld,2)} 坪`:"", c.total!=null?`總價 ${fmt(c.total)}`:""].filter(Boolean).join("．"))}
+   ${(c.parkCount>0||c.park)&&!c.parkOnly?`<br>車位 ${c.parkFloor?esc(c.parkFloor)+" ":""}${c.parkType?esc(c.parkType)+" ":""}${c.parkPrice!=null?fmt(c.parkPrice)+" 仟元"+(c.parkAssumed?`（估．${esc((c.parkBasis||"").replace(/^參佐(實價登錄)?/,"").replace(/車位$/,""))}）`:""):c.park?fmt(c.park)+" 仟元":""}`:""}${c.hasFurniture?` <span class="tag" style="background:var(--amberL);color:var(--amber)">含傢俱</span>`:""}</div></div>`;
 }
+const STRUCTS=["","RC","SRC","SC","加強磚","磚"];
 function compDetail(id){
   const c = S.comps.find(x=>x.id===id); if(!c) return;
   const row=(k,v)=> v==null||v===""?"":`<tr><td class="l" style="color:var(--muted)">${k}</td><td class="l"><b>${esc(v)}</b></td></tr>`;
-  $("#sheet").innerHTML = `<h3>實登案例</h3>${compCard(c)}
+  const editable = c.src==="實價登錄" && (c.from==="paste"||c.from==="pdf") && !c.landOnly && !c.parkOnly;
+  sheet("實登案例", `<button class="btn" id="cd-save">儲存</button>`, `${compCard(c)}
+   <div class="box"><div class="sec-h"><h4 style="margin:0">估價報告段落</h4><button class="tog" id="cd-copy">複製</button></div><div class="rpt" id="cd-rpt" style="margin-top:6px">${esc(reportLine(c))}</div></div>
+   ${editable?`<div class="box"><h4>扣除車位／調整</h4><div class="grid2">
+     <label class="f">車位價(仟元)${c.parkAssumed?"．估計":""}<input id="cd-p" inputmode="decimal" value="${c.parkCount>0?(c.parkPrice??""):""}" ${c.parkCount>0?"":"disabled"}></label>
+     <label class="f">車位坪數<input id="cd-pa" inputmode="decimal" value="${c.parkCount>0?(c.parkArea??""):""}" ${c.parkCount>0?"":"disabled"}></label>
+     <label class="f">酌減(仟元)${c.hasFurniture?"．含傢俱":""}<input id="cd-a" inputmode="decimal" value="${c.adj||0}"></label>
+     <label class="f">構造<select id="cd-st">${STRUCTS.map(s=>`<option ${s===(c.struct||"")?"selected":""} value="${s}">${s||"（不寫）"}</option>`).join("")}</select></label></div>
+     <p class="note" id="cd-u"></p>${c.parkCount>0?`<button class="btn sec" id="cd-re" style="padding:6px 12px;font-size:13px">依車位資料庫重估</button> <span class="note" id="cd-pb">${esc(c.parkBasis||"")}</span>`:""}</div>`:""}
    <div class="tw"><table class="t">${row("來源",c.src)}${row("社區",c.community)}${row("交易標的",c.target)}${row("日期",c.date)}${row("總價(仟元)",c.total!=null?fmt(c.total):null)}
    ${row("交易總面積(坪)",c.area)}${row("建物(不含車位)坪",c.bld)}${row("主建物／陽台",c.mainArea!=null?`${c.mainArea}／${c.balcony??"—"} 坪`:null)}${row("主建物占比",c.mainPct!=null?c.mainPct+"%":null)}
-   ${row("土地(坪)",c.land)}${row("使用分區",c.zoning)}${row("建物型態",c.btype)}${row("完工年月",c.built)}${row("屋齡",c.age)}${row("格局",c.layout)}${row("備註",c.note)}${row("公告單價(仟元/坪，含車位)",c.unitRaw)}</table></div>
-   ${c.src==="實價登錄"&&c.from==="paste"&&!c.landOnly?`<hr class="s"><div class="grid2">
-     <label class="f">車位價(仟元)${c.parkAssumed?"．估計":""}<input id="cd-p" inputmode="decimal" value="${c.parkCount>0?(c.parkPrice??""):""}" ${c.parkCount>0?"":"disabled"}></label>
-     <label class="f">酌減(仟元)${c.hasFurniture?"．含傢俱":""}<input id="cd-a" inputmode="decimal" value="${c.adj||0}"></label></div>
-     <p class="note" id="cd-u"></p>`:""}
+   ${row("土地(坪)",c.land)}${row("使用分區",c.zoning)}${row("建物型態",c.btype)}${row("完工年月",c.built)}${row("屋齡",c.age)}${row("格局",c.layout)}${row("車位",c.parkCount?`${c.parkCount} 個．${c.parkFloor||""} ${c.parkType||""} ${c.parkArea?c.parkArea+" 坪":""}`:null)}${row("備註",c.note)}${row("公告單價(仟元/坪，含車位)",c.unitRaw)}${row("來源檔案",c.file)}</table></div>
    ${c.raw?`<details><summary class="note">報告原文</summary><div class="note">${esc(c.raw)}</div></details>`:""}
-   <div class="row" style="margin-top:12px"><button class="btn" id="cd-save">儲存</button><button class="btn sec" id="cd-close">關閉</button><span style="flex:1"></span><button class="btn warn" id="cd-del">刪除</button></div>`;
-  const upd=()=>{ const pi=$("#cd-p"), ai=$("#cd-a"); if(!pi) return; const t=Object.assign({},c,{parkPrice:num(pi.value), adj:num(ai.value)||0}); calcComp(t);
-    $("#cd-u").innerHTML=`扣車位 ${fmt(t.parkCount>0?t.parkPrice:0)}、酌減 ${fmt(t.adj)} 後：每建坪 <b>${fmt(t.unit)}</b> 仟元（建物 ${fmt(t.bld,2)} 坪）`; };
-  if($("#cd-p")){ $("#cd-p").oninput=upd; $("#cd-a").oninput=upd; upd(); }
-  $("#cd-save").onclick=()=>{ if($("#cd-p")){ const np=num($("#cd-p").value); if(np!==c.parkPrice) c.parkAssumed=false; c.parkPrice=np; c.adj=num($("#cd-a").value)||0; calcComp(c); } save(); closeModal(); render(); };
-  $("#cd-close").onclick=closeModal;
-  $("#cd-del").onclick=()=>{ if(confirm("刪除這筆實登案例？")){ S.comps=S.comps.filter(x=>x.id!==id); save(); closeModal(); render(); } };
-  $("#modal").classList.add("on");
+   <div class="row" style="margin-top:16px"><span style="flex:1"></span><button class="btn warn" id="cd-del">刪除這筆</button></div>`);
+  let basis=c.parkBasis, assumed=c.parkAssumed;
+  const cur=()=>{ const pi=$("#cd-p"); return Object.assign({},c,pi?{parkPrice:num(pi.value), parkArea:num($("#cd-pa").value), adj:num($("#cd-a").value)||0, struct:$("#cd-st").value||null, parkBasis:basis, parkAssumed:assumed}:{}); };
+  const upd=()=>{ const t=calcComp(cur()); if($("#cd-u")) $("#cd-u").innerHTML=`扣車位 ${fmt(t.parkCount>0?t.parkPrice:0)}、酌減 ${fmt(t.adj)} 後：每建坪 <b>${fmt(t.unit)}</b> 仟元（建物 ${fmt(t.bld,2)} 坪）`; $("#cd-rpt").textContent=reportLine(t); };
+  if($("#cd-p")){ $("#cd-p").oninput=()=>{ assumed=false; basis= c.parkGiven?"實價登錄車位價格":"參佐鄰近車位行情"; if($("#cd-pb")) $("#cd-pb").textContent="手動輸入"; upd(); };
+    for(const k of ["#cd-pa","#cd-a"]) $(k).oninput=upd; $("#cd-st").onchange=upd; upd(); }
+  if($("#cd-re")) $("#cd-re").onclick=()=>{ const e=parkEstimate(c); $("#cd-p").value=e.price*(c.parkCount||1); basis=e.label; assumed=true; $("#cd-pb").textContent=`${e.label}（${e.n} 筆）`; upd(); };
+  $("#cd-copy").onclick=()=>copyText($("#cd-rpt").textContent);
+  $("#cd-save").onclick=()=>{ if($("#cd-p")){ Object.assign(c, cur()); calcComp(c); } save(); closeModal(); render(); toast("已儲存"); };
+  $("#cd-del").onclick=()=>{ if(confirm("刪除這筆實登案例？")){ S.comps=S.comps.filter(x=>x.id!==id); SEL.delete(id); save(); closeModal(); render(); } };
 }
-document.addEventListener("click", e=>{ const b=e.target.closest("[data-cid]"); if(!b || e.target.closest("#sheet .case")) return; compDetail(b.dataset.cid); });
 
-let CQ="";
+/* ---- 勾選試算 ---- */
+let SELMODE=false; const SEL=new Set();
+function setSel(on){ SELMODE=on; if(!on) SEL.clear(); document.body.classList.toggle("selmode",on); document.querySelectorAll(".case[data-cid]").forEach(x=>x.classList.toggle("picked",SEL.has(x.dataset.cid))); selbar(); }
+function selbar(){ let b=$("#selbar"); if(!SELMODE){ if(b) b.remove(); return; }
+  if(!b){ b=document.createElement("div"); b.id="selbar"; b.className="selbar"; document.body.appendChild(b); }
+  b.innerHTML=`<span style="flex:1">已選 <b>${SEL.size}</b> 筆佐證</span><button class="btn" style="background:var(--amber)" id="sb-go" ${SEL.size?"":"disabled"}>產生估價</button><button class="btn sec" id="sb-x">取消</button>`;
+  $("#sb-go").onclick=()=>buildEstimate(); $("#sb-x").onclick=()=>setSel(false); }
+document.addEventListener("click", e=>{ const b=e.target.closest("[data-cid]"); if(!b || e.target.closest("#sheet")) return;
+  const id=b.dataset.cid; if(SELMODE){ SEL.has(id)?SEL.delete(id):SEL.add(id); b.classList.toggle("picked",SEL.has(id)); selbar(); return; } compDetail(id); });
+function myAvgPos(d){ const a=E.filter(r=>r.pos!=null&&(!d||r.district===d)).map(r=>r.pos); return a.length>=2?{v:avg(a),n:a.length,d:!!d}:(d?myAvgPos(""):null); }
+function buildEstimate(){
+  const cs=[...SEL].map(id=>S.comps.find(c=>c.id===id)).filter(c=>c&&c.unit!=null&&!c.parkOnly);
+  if(!cs.length){ alert("選取的案例沒有可用單價"); return; }
+  const kind = cs.every(c=>c.landOnly||c.basis==="地坪") ? "地坪" : "建坪";
+  const U=cs.map(c=>c.unit), lo=Math.min(...U), hi=Math.max(...U);
+  const d0 = (()=>{ const ds=cs.map(c=>c.district||parseAddr(c.addr).district).filter(Boolean); return ds.sort((a,b)=>ds.filter(x=>x===b).length-ds.filter(x=>x===a).length)[0]||""; })();
+  const ap = myAvgPos(d0); const cal = calibFor(d0);
+  const defU = Math.round(ap ? lo+(hi-lo)*ap.v : median(U));
+  sheet("估價試算", `<button class="btn" id="be-copy">複製</button>`, `
+   <p class="note" style="margin-top:0">${cs.length} 筆佐證．每${kind}單價 ${fmt(lo)}～${fmt(hi)} 仟元．中位數 ${fmt(median(U))}</p>
+   <div class="grid2">
+     <label class="f" style="grid-column:1/-1">本案地址（估車位用，可不填）<input id="be-ad" value="${esc(d0)}"></label>
+     <label class="f">本案${kind==="地坪"?"土地":"建物"}坪數${kind==="建坪"?"(不含車位)":""}<input id="be-pg" inputmode="decimal"></label>
+     <label class="f">擬採單價(仟元)<input id="be-u" inputmode="decimal" value="${defU}"></label>
+     ${kind==="建坪"?`<label class="f">車位數<select id="be-pn"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+     <label class="f">車位價(仟元／個)<input id="be-pp" inputmode="decimal"></label>`:""}
+   </div>
+   <p class="note" id="be-hint">${ap?`預設單價＝實登區間 × 你${ap.d?esc(d0):"整體"}平均落點 ${pct(ap.v)}（${ap.n} 件）`:"預設單價＝佐證中位數"}${cal?`<br><b>試誤校準</b>：你${cal.d?esc(d0):"整體"}的估價平均比之後實登${cal.v>=0?"高":"低"} ${fmt(Math.abs(cal.v*100),1)}%（${cal.n} 件），可參考 ${fmt(defU/(1+cal.v))}`:""}</p>
+   <p class="note" id="be-pb"></p>
+   <div class="rpt" id="be-out"></div>
+   <div class="row" style="margin-top:12px"><button class="btn sec" id="be-rec">存成我的案件</button><span style="flex:1"></span><button class="btn sec" id="be-clr">清除勾選</button></div>`);
+  const est=()=>{ if(!$("#be-pp")) return; const e=parkEstimate({addr:$("#be-ad").value, district:parseAddr($("#be-ad").value).district||d0});
+    if(!$("#be-pp").dataset.man) $("#be-pp").value=e.price; $("#be-pb").textContent=$("#be-pp").dataset.man?"車位價：手動輸入":`車位價：${e.label}（${e.n} 筆）`; return e; };
+  const out=()=>{ const pg=num($("#be-pg").value), u=num($("#be-u").value), pn=$("#be-pn")?+$("#be-pn").value:0, pp=$("#be-pp")?num($("#be-pp").value)||0:0;
+    let t = cs.map((c,i)=>reportLine(c,i+1)).join("\n");
+    t += `\n\n綜上，經查上述佐證扣除車位後每${kind}單價位於${fmt(lo)}~${fmt(hi)}仟元間，本案擬以${kind}時價約${fmt(u)}仟元勘估`;
+    if(pg && u){ const b=Math.round(u*pg); t += `，${kind==="地坪"?"土地":"建物"}${trim2(pg)}坪，估值約${fmt(b)}仟元`; if(pn>0&&pp) t += `，加計車位${pn>1?pn+"個":""}${fmt(pp*pn)}仟元，合計約${fmt(b+pp*pn)}仟元`; }
+    $("#be-out").textContent = t+"。"; };
+  $("#be-ad").oninput=debounce(()=>{ est(); out(); }); $("#be-pg").oninput=out; $("#be-u").oninput=out;
+  if($("#be-pp")){ $("#be-pp").oninput=()=>{ $("#be-pp").dataset.man="1"; est(); out(); }; $("#be-pn").onchange=out; }
+  est(); out();
+  $("#be-copy").onclick=()=>copyText($("#be-out").textContent);
+  $("#be-clr").onclick=()=>{ setSel(false); closeModal(); };
+  $("#be-rec").onclick=()=>{ const u=num($("#be-u").value), pg=num($("#be-pg").value), pn=$("#be-pn")?+$("#be-pn").value:0, pp=$("#be-pp")?num($("#be-pp").value)||0:0;
+    editForm(null, {f:{addr:$("#be-ad").value.length>4?$("#be-ad").value:"", kind, price:u!=null?String(u):"", ping:pg!=null?String(pg):"", rlow:String(lo), rhigh:String(hi), parking:pn&&pp?String(pp/10):""},
+      comps:cs.map((c,i)=>({no:i+1, src:c.src, date:c.date, addr:c.addr, struct:c.struct, tfloor:c.tfloor, floor:c.floor, land:c.land, bld:c.bld, age:c.age, total:c.total, park:c.parkCount?c.parkPrice:null, adj:c.adj, basis:kind, unit:c.unit, raw:reportLine(c)})),
+      rangeNote:$("#be-out").textContent.split("\n\n")[1]||"", compIds:cs.map(c=>c.id)}); };
+}
+
+/* ---- 匯入預覽（PDF／貼上共用） ---- */
+function reviewComps(parsed, bad, title){
+  const keys=new Set((S.comps||[]).map(compKey));
+  const item=(c,i)=>`<div class="box" data-it="${i}">${c.file?`<div class="note" style="margin-bottom:4px">📄 ${esc(c.file)}</div>`:""}${keys.has(compKey(c))?`<div class="note" style="color:var(--amber);font-weight:700">資料庫已有同地址同月份，儲存會更新</div>`:""}
+      ${compCard(Object.assign({},c,{id:"tmp"+i}))}
+      ${c.landOnly||c.parkOnly?"":`<div class="grid2" style="margin-top:6px"><label class="f">車位價(仟元)${c.parkCount>0&&!c.parkGiven?"．估計，可改":""}<input data-i="${i}" data-k="parkPrice" inputmode="decimal" value="${c.parkCount>0?(c.parkPrice??""):""}" ${c.parkCount>0?"":"disabled"}></label>
+      <label class="f">酌減(仟元)${c.hasFurniture?"．含傢俱":""}<input data-i="${i}" data-k="adj" inputmode="decimal" value="${c.adj||0}"></label></div>
+      ${c.parkAssumed?`<p class="note" style="margin:4px 0 0">車位：${esc(c.parkBasis)}（${c.parkN||0} 筆，${c.parkFloor||""}${c.parkType||""}）</p>`:""}`}
+      <div class="rpt" style="margin-top:8px;font-size:13px">${esc(reportLine(c))}</div>
+      ${!c.addr||c.total==null?`<div class="warn-line">沒抓到${!c.addr?"地址":""}${c.total==null?" 總價":""}，這筆不會儲存</div>`:""}</div>`;
+  const ok=()=>parsed.filter(c=>c.addr&&c.total!=null);
+  sheet(esc(title), `<button class="btn" id="rv-save" ${ok().length?"":"disabled"}>儲存 ${ok().length} 筆</button>`,
+    `${bad&&bad.length?`<div class="warn-line" style="margin:0 0 10px">讀不到實價登錄內容：${bad.map(esc).join("、")}<br><span style="font-weight:400">請確認是實價登錄「交易明細」列印成的 PDF</span></div>`:""}
+     ${parsed.length?`<p class="note" style="margin-top:0">請核對每筆資料；車位沒有登錄價格時，已依車位資料庫（同社區→鄰近路段→同區→生活圈）估算，可直接修改。</p>`:""}
+     <div id="rv-list">${parsed.map(item).join("")||`<div class="empty">沒有解析到資料</div>`}</div>`);
+  $("#rv-list").addEventListener("change", e=>{ const inp=e.target.closest("input[data-i]"); if(!inp) return; const i=+inp.dataset.i, c=parsed[i]; c[inp.dataset.k]=num(inp.value)||0;
+    if(inp.dataset.k==="parkPrice"){ c.parkAssumed=false; c.parkBasis = "參佐鄰近車位行情"; } calcComp(c);
+    const box=$(`#rv-list [data-it="${i}"]`); const tmp=document.createElement("div"); tmp.innerHTML=item(c,i); box.replaceWith(tmp.firstElementChild); });
+  $("#rv-save").onclick=()=>{ let a=0,u=0; for(const c of ok()){ (upsertComp(c)==="add")?a++:u++; } save(); closeModal(); render(); toast(`新增 ${a} 筆${u?`、更新 ${u} 筆`:""}`); };
+}
+async function importPDFs(files){
+  files=[...files].filter(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf"); if(!files.length) return;
+  if(typeof DecompressionStream==="undefined"){ alert("這個瀏覽器版本太舊，無法讀 PDF（需要 iOS 16.4／Chrome 80 以上）。可改用「貼上文字」。"); return; }
+  toast(`讀取 ${files.length} 個 PDF…`); refresh();
+  const parsed=[], bad=[];
+  for(const f of files){ try{ const t=await PDFX.text(await f.arrayBuffer()); const rs=parseRealPrice(t,"pdf"); if(rs.length) rs.forEach(c=>{ c.file=f.name; parsed.push(c); }); else bad.push(f.name); }catch(err){ console.error(err); bad.push(f.name); } }
+  // 同一批匯入裡有登錄車位價的，也拿來估同批其他物件的車位
+  const ex=parsed.filter(c=>c.parkGiven&&c.parkPrice>0).map(poolItem);
+  if(ex.length) for(const c of parsed) if(c.parkAssumed){ const e=parkEstimate(c,ex); c.parkPrice=e.price*(c.parkCount||1); c.parkBasis=e.label; c.parkN=e.n; calcComp(c); }
+  reviewComps(parsed, bad, `匯入 PDF（${parsed.length} 筆）`);
+}
+$("#pdf-file").onchange=e=>{ const fs=[...e.target.files]; e.target.value=""; importPDFs(fs); };
+(()=>{ let dc=0; const ov=$("#dropov");
+  addEventListener("dragenter",e=>{ if([...(e.dataTransfer?.types||[])].includes("Files")){ dc++; ov.classList.add("on"); } });
+  addEventListener("dragleave",()=>{ if(--dc<=0){ dc=0; ov.classList.remove("on"); } });
+  addEventListener("dragover",e=>e.preventDefault());
+  addEventListener("drop",e=>{ e.preventDefault(); dc=0; ov.classList.remove("on"); if(e.dataTransfer?.files?.length) importPDFs(e.dataTransfer.files); }); })();
+function pasteComp(){
+  sheet("貼上實價登錄文字", `<button class="btn" id="pc-go">解析</button>`, `<p class="note" style="margin-top:0">在實價登錄網站打開交易明細，全選複製貼上（一次可貼多筆）。手機上更快的方式：列印成 PDF，用「匯入 PDF」。</p>
+   <textarea id="pc-t" rows="10" placeholder="地段位置或門牌: …&#10;社區名稱: …&#10;交易日期: …&#10;交易總價: …"></textarea>`);
+  $("#pc-go").onclick=()=>{ refresh(); const p=parseRealPrice($("#pc-t").value,"paste"); reviewComps(p, p.length?[]:["貼上的文字"], `解析結果（${p.length} 筆）`); };
+}
+
+let CQ="", CTAB="deal";
 function renderComp(){
-  const el=$("#v-comp"); const q=normAddr(CQ.trim()); const terms=CQ.trim().split(/\s+/).filter(Boolean).map(normAddr);
+  const el=$("#v-comp");
+  el.innerHTML = `<div class="card" style="padding:10px 12px">
+    <div class="row" style="margin-bottom:8px"><button class="btn" id="c-pdf" style="flex:1">📄 匯入實價登錄 PDF</button><button class="btn sec" id="c-add">貼上文字</button></div>
+    <div class="seg" style="margin-bottom:8px"><button data-ct="deal" class="${CTAB==="deal"?"on":""}">成交案例</button><button data-ct="park" class="${CTAB==="park"?"on":""}">車位行情</button></div>
+    ${CTAB==="deal"?`<div class="row"><input id="c-q" type="search" placeholder="搜尋：社區名、地址、路、區（空格可多條件）" value="${esc(CQ)}" style="flex:1"><button class="btn ${SELMODE?"":"sec"}" id="c-sel">${SELMODE?"勾選中":"勾選試算"}</button></div>`:""}
+  </div><div id="c-res"></div>`;
+  $("#c-pdf").onclick=()=>$("#pdf-file").click(); $("#c-add").onclick=pasteComp;
+  el.querySelectorAll("[data-ct]").forEach(b=>b.onclick=()=>{ CTAB=b.dataset.ct; renderComp(); });
+  if(CTAB==="park"){ $("#c-res").innerHTML=parkBoard(); const rb=$("#pk-re"); if(rb) rb.onclick=reestimateAll; return; }
+  $("#c-q").oninput=debounce(e=>{ CQ=$("#c-q").value; compResults(); });
+  $("#c-sel").onclick=()=>{ setSel(!SELMODE); renderComp(); if(SELMODE) toast("點案例來勾選，再按下方「產生估價」"); };
+  compResults();
+}
+function compResults(){
+  const terms=CQ.trim().split(/\s+/).filter(Boolean).map(normAddr);
   const list = (S.comps||[]).filter(c=>{ const s=normAddr([c.addr,c.community,c.district,c.zoning,c.btype,c.date].join(" ")); return terms.every(t=>s.includes(t)); })
     .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""),undefined,{numeric:true}));
-  // community summaries
-  const comm = groupStats(list.filter(c=>c.community).map(enrichComp), r=>r.community).filter(g=>g.n>=1).sort((a,b)=>b.n-a.n).slice(0, q?6:0);
-  el.innerHTML = `<div class="card" style="padding:10px 12px"><div class="row"><input id="c-q" type="search" placeholder="搜尋：社區名、地址、路、區" value="${esc(CQ)}" style="flex:1"><button class="btn" id="c-add">＋ 貼上</button></div>
-    <p class="note" style="margin:6px 0 0">${list.length} / ${(S.comps||[]).length} 筆．實價登錄明細貼上，或存估價報告時自動加入</p></div>
+  const comm = terms.length ? groupStats(list.filter(c=>c.community&&!c.parkOnly).map(enrichComp), r=>r.community).sort((a,b)=>b.n-a.n).slice(0,6) : [];
+  $("#c-res").innerHTML = `<p class="note" style="margin:0 4px 8px">${list.length} / ${(S.comps||[]).length} 筆${SELMODE?"．點案例勾選":""}</p>
    ${comm.map(g=>{ const cs=g.rs.map(r=>r.raw); const built=[...new Set(cs.map(c=>c.built).filter(Boolean))].join("、"); const mp=avg(cs.map(c=>c.mainPct).filter(v=>v!=null));
      return `<div class="card"><h2>${esc(g.k)}</h2><p class="sub">${esc(g.rs[0].district)}．${g.n} 筆${built?"．完工 "+esc(built):""}${mp?"．主建物占比 "+fmt(mp,1)+"%":""}</p>
      <div class="grid3"><div class="kpi"><div class="t">單價中位數</div><div class="v">${fmt(g.med)}</div><div class="s">仟元／建坪</div></div>
      <div class="kpi"><div class="t">範圍</div><div class="v" style="font-size:16px">${g.P.length?fmt(g.min)+"～"+fmt(g.max):"—"}</div><div class="s">最低～最高</div></div>
      <div class="kpi"><div class="t">最近成交</div><div class="v" style="font-size:16px">${esc(cs.map(c=>c.date).filter(Boolean).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}))[0]||"—")}</div><div class="s">&nbsp;</div></div></div></div>`; }).join("")}
-   ${list.length? list.slice(0,200).map(compCard).join("") : `<div class="card empty">${(S.comps||[]).length?"沒有符合的案例":"還沒有實登案例。按「＋ 貼上」把實價登錄明細貼進來。"}</div>`}`;
-  const i=$("#c-q"); i.oninput=e=>{ CQ=e.target.value; const pos=e.target.selectionStart; renderComp(); const j=$("#c-q"); j.focus(); j.setSelectionRange(pos,pos); };
-  $("#c-add").onclick=pasteComp;
+   ${list.length? list.slice(0,200).map(compCard).join("") : `<div class="card empty">${(S.comps||[]).length?"沒有符合的案例":"還沒有實登案例。<br>在實價登錄網站把交易明細列印成 PDF，按上方「匯入實價登錄 PDF」（可一次選多個）。"}</div>`}`;
 }
-function pasteComp(){
-  let parsed=[];
-  $("#sheet").innerHTML = `<h3>貼上實價登錄明細</h3><p class="note">在內政部實價登錄網站打開一筆交易明細，全選複製，貼在下面（一次可以貼多筆）。</p>
-   <textarea id="pc-t" rows="8" placeholder="地段位置或門牌: …&#10;社區名稱: …&#10;交易日期: …&#10;交易總價: …"></textarea>
-   <button class="btn block" id="pc-go" style="margin-top:8px">解析</button><div id="pc-out"></div>
-   <div class="row" style="margin-top:12px"><button class="btn hide" id="pc-save">儲存</button><button class="btn sec" id="pc-close">取消</button></div>`;
-  $("#modal").classList.add("on"); $("#pc-close").onclick=closeModal;
-  const draw=()=>{ $("#pc-out").innerHTML = parsed.length ? parsed.map((c,i)=>`<div style="margin-top:10px">${compCard(Object.assign({id:"tmp"+i},c))}
-      ${c.landOnly?"":`<div class="grid2"><label class="f">車位價(仟元)${c.parkCount>0&&!c.parkGiven?"．估計，可改":""}<input data-i="${i}" data-k="parkPrice" inputmode="decimal" value="${c.parkCount>0?(c.parkPrice??""):""}" ${c.parkCount>0&&!c.parkGiven?"":"disabled"}></label>
-      <label class="f">酌減(仟元)${c.hasFurniture?"．含傢俱":""}<input data-i="${i}" data-k="adj" inputmode="decimal" value="${c.adj||0}"></label></div>`}
-      ${!c.addr||c.total==null?`<div class="warn-line">沒抓到${!c.addr?"地址":""}${c.total==null?" 總價":""}，請確認貼上的內容</div>`:""}</div>`).join("")
-      : `<div class="warn-line">沒有解析到資料：請確認有包含「地段位置或門牌」那一段</div>`;
-    $("#pc-out").querySelectorAll("input[data-i]").forEach(inp=>inp.onchange=()=>{ const c=parsed[+inp.dataset.i]; c[inp.dataset.k]=num(inp.value)||0; if(inp.dataset.k==="parkPrice") c.parkAssumed=false; calcComp(c); setTimeout(draw,0); });
-    $("#pc-save").classList.toggle("hide", !parsed.length); };
-  $("#pc-go").onclick=()=>{ refresh(); parsed=parseRealPrice($("#pc-t").value); draw(); };
-  $("#pc-save").onclick=()=>{ let a=0,u=0; for(const c of parsed){ (upsertComp(c)==="add")?a++:u++; } save(); closeModal(); alert(`實登案例：新增 ${a} 筆${u?`、更新 ${u} 筆（同地址同月份）`:""}`); render(); };
+function parkBoard(){
+  const pool=parkPool();
+  if(!pool.length) return `<div class="card empty">還沒有車位價格資料。<br>匯入有登錄車位價格的實價登錄，或在「物件」填車位價，都會自動加進來。</div>`;
+  const byD=groupStats(pool.map(p=>Object.assign({},p,{P:p.price})), p=>p.district||"未知").sort((a,b)=>b.med-a.med);
+  const assumed=(S.comps||[]).filter(c=>c.parkAssumed).length;
+  return `<div class="card"><h2>車位價格資料庫</h2><p class="sub">${pool.length} 筆（實登 ${pool.filter(p=>p.src==="實登").length}．我的估價 ${pool.filter(p=>p.src!=="實登").length}）．單位：仟元／個</p>
+    ${hbars(byD.map(g=>Object.assign(g,{extra:`最低 ${fmt(g.min)}．最高 ${fmt(g.max)}<br>平面 ${g.rs.filter(p=>p.cls==="平面").length}．機械 ${g.rs.filter(p=>p.cls==="機械").length}`})),"med","var(--teal)")}
+    <p class="note">估算順序：同社區 → 鄰近路段 → 同區 → 同生活圈 → 全市；同層級內優先「同為平面／機械」、地下樓層相近，取最近 12 筆的中位數。</p>
+    ${assumed?`<button class="btn sec block" id="pk-re">用目前資料庫重估 ${assumed} 筆「估計」車位</button>`:""}</div>
+   <div class="card"><h2>車位明細</h2>${pool.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date),undefined,{numeric:true})).slice(0,150).map(p=>`<div class="drow"${p.cid?` data-cid="${p.cid}" style="cursor:pointer"`:""}><span class="tag ${p.src==="實登"?"b":""}">${esc(p.src)}</span><span class="ad">${esc(shortAddr(p.addr))}${p.community?"．"+esc(p.community):""}</span><b>${fmt(p.price)}</b><small>${esc([p.date,p.bf!=null?"B"+p.bf:"",p.type,p.only?"單獨交易":""].filter(Boolean).join("．"))}</small></div>`).join("")}</div>`;
 }
+function reestimateAll(){ let n=0; for(const c of S.comps||[]) if(c.parkAssumed){ const e=parkEstimate(c); c.parkPrice=e.price*(c.parkCount||1); c.parkBasis=e.label; c.parkN=e.n; calcComp(c); n++; } save(); render(); toast(`已重估 ${n} 筆`); }
+
+/* ====================== 試誤校準：我的估價 vs 之後的實登 ====================== */
+let CBV=-1, CB=[];
+function calibRows(){
+  refresh(); if(CBV===VER) return CB; CB=[];
+  for(const r of E){ if(r.kind!=="建坪"||r.P==null||r.district==="未知") continue;
+    const ym=rocYear(r.date); const t0 = ym? ym.y*12+ym.m : (num(r.year)? num(r.year)*12+1 : null); if(t0==null) continue;
+    const cm=commKey(r);
+    const cs=EC.filter(c=>c.kind==="建坪"&&c.P!=null&&c.district===r.district&&!((c.raw.links||[]).includes(r.id))
+      && ((cm&&c.community===cm) || (r.road&&c.road===r.road&&(r.A==null||c.A==null||Math.abs(c.A-r.A)<=5)&&(!r.type||!c.type||c.type===r.type))));
+    const after=cs.filter(c=>{ const m=String(c.date||"").match(/^(\d{2,3})\/(\d{1,2})/); if(!m) return false; const t=+m[1]*12+ +m[2]; return t>=t0 && t-t0<=24; });
+    if(!after.length) continue; const med=median(after.map(c=>c.P));
+    CB.push({r, n:after.length, med, err:r.P/med-1, same:!!(cm&&after.some(c=>c.community===cm)), cs:after});
+  }
+  CBV=VER; return CB;
+}
+function calibFor(d){ const rs=calibRows(); const a=rs.filter(x=>x.r.district===d); if(d&&a.length>=1) return {v:avg(a.map(x=>x.err)),n:a.length,d:true}; return rs.length>=3?{v:avg(rs.map(x=>x.err)),n:rs.length,d:false}:null; }
+function calibCard(){
+  const rs=calibRows();
+  const intro=`<p class="sub">把你當時的估價單價，和<b>之後</b>同社區／同路段相近屋齡的實登成交比對。每一次偏差都是下一次估價的校正依據。</p>`;
+  if(!rs.length) return `<div class="card"><h2>試誤校準</h2>${intro}<div class="empty" style="padding:14px">還沒有可比對的案件。<br>持續匯入實價登錄 PDF，估過的社區一有新成交就會出現在這裡。</div></div>`;
+  const e=rs.map(x=>x.err), mb=avg(e), ma=avg(e.map(Math.abs)), in5=e.filter(v=>Math.abs(v)<=.05).length;
+  const byD=groupStats(rs.map(x=>({P:x.err*100, district:x.r.district})), x=>x.district).sort((a,b)=>b.mean-a.mean);
+  return `<div class="card"><h2>試誤校準</h2>${intro}
+   <div class="grid3"><div class="kpi"><div class="t">已驗證</div><div class="v">${rs.length}</div><div class="s">件</div></div>
+   <div class="kpi hl"><div class="t">平均偏差</div><div class="v">${mb>=0?"+":""}${fmt(mb*100,1)}%</div><div class="s">${mb>.03?"偏高":mb<-.03?"偏低":"大致貼近"}</div></div>
+   <div class="kpi"><div class="t">誤差 ±5% 內</div><div class="v">${pct(in5/rs.length)}</div><div class="s">平均誤差 ${fmt(ma*100,1)}%</div></div></div>
+   ${byD.length>1?`<div style="margin-top:10px">${byD.map(g=>`<div class="br"><span>${esc(g.k)} <small class="note">${g.n}件</small></span><i><b style="width:${Math.min(100,Math.abs(g.mean)*5)}%;background:${g.mean>=0?"var(--rose)":"var(--build)"}"></b></i><em>${g.mean>=0?"+":""}${fmt(g.mean,1)}%</em></div>`).join("")}</div>`:""}
+   <div style="margin-top:8px">${rs.slice().sort((a,b)=>Math.abs(b.err)-Math.abs(a.err)).slice(0,10).map(x=>`<div class="drow" data-id="${x.r.id}" style="cursor:pointer"><span class="tag">${x.same?"同社區":"同路段"}</span><span class="ad">${esc(shortAddr(x.r.addr||""))}</span><b class="${x.err>=0?"err-up":"err-dn"}">${x.err>=0?"+":""}${fmt(x.err*100,1)}%</b><small>估 ${fmt(x.r.P)} → 之後實登中位數 ${fmt(x.med)}（${x.n} 筆）</small></div>`).join("")}</div>
+   <p class="note">正值＝當時估得比之後成交高。平均偏差會自動帶進「估價試算」作為校正參考。</p></div>`;
+}
+document.addEventListener("click",e=>{ const d=e.target.closest(".drow[data-id]"); if(d && !e.target.closest("#sheet")) viewRec(d.dataset.id); });
 
 /* ====================== 物件清單 ====================== */
 let LQ="";
 function renderList(){
   const el=$("#v-list");
-  const q=LQ.trim(); const terms=q.split(/\s+/).filter(Boolean);
+  el.innerHTML = `<div class="card" style="padding:10px 12px"><input id="l-q" placeholder="搜尋：地址、區、路、型態、標籤、NO." value="${esc(LQ)}" type="search"></div><div id="l-res"></div>`;
+  $("#l-q").oninput=debounce(()=>{ LQ=$("#l-q").value; listResults(); });
+  listResults();
+}
+function listResults(){
+  const terms=LQ.trim().split(/\s+/).filter(Boolean);
   const rows=E.filter(r=>{ const s=[r.addr,r.district,r.road,r.zone,r.type,r.kind,r.tags,r.year,r.no].join(" "); return terms.every(t=>s.includes(t)); })
     .sort((a,b)=>(+b.year||0)-(+a.year||0) || (+b.no||0)-(+a.no||0));
-  el.innerHTML = `<div class="card" style="padding:10px 12px"><input id="l-q" placeholder="搜尋：地址、區、路、型態、標籤、NO." value="${esc(LQ)}" type="search"></div>
-  <p class="note" style="margin:0 4px 8px">${rows.length} / ${E.length} 件</p>
-  ${E.length? rows.slice(0,300).map(caseCard).join("") : emptyMsg}`;
-  const inp=$("#l-q"); inp.oninput=e=>{ LQ=e.target.value; const pos=e.target.selectionStart; renderList(); const i=$("#l-q"); i.focus(); i.setSelectionRange(pos,pos); };
-  el.querySelectorAll(".case[data-id]").forEach(c=>c.onclick=()=>viewRec(c.dataset.id));
+  const res=$("#l-res"); res.innerHTML = `<p class="note" style="margin:0 4px 8px">${rows.length} / ${E.length} 件</p>${E.length? rows.slice(0,300).map(caseCard).join("") : emptyMsg}`;
+  res.onclick=e=>{ if(e.target.closest("[data-src]")) return; const c=e.target.closest(".case[data-id]"); if(c) viewRec(c.dataset.id); };
 }
 $("#fab").onclick=()=>editForm(null);
 const FIELDS=[["year","年度(民國)","numeric"],["no","NO.","numeric"],["date","估價日期","text","例 1150203"],["addr","物件地址","text"],
@@ -798,7 +1184,7 @@ function communityBoard(hl){
   const g={};
   for(const x of [...E,...EC]){ const c=x.isComp?x.community:commKey(x); if(!c||x.P==null||x.kind!=="建坪"||x.district==="未知") continue;
     ((g[x.district]=g[x.district]||{})[c]=(g[x.district][c]||[])).push(+x.P); }
-  const ds=Object.keys(g); if(!ds.length) return `<div class="box"><h4>社區行情</h4><p class="note">尚無社區資料。貼上估價報告（含「建案名稱」與同社區佐證）後會自動出現。</p></div>`;
+  const ds=Object.keys(g); if(!ds.length) return `<div class="box"><h4>社區行情</h4><p class="note">尚無社區資料。匯入含「社區名稱」的實價登錄後會自動出現。</p></div>`;
   const all=ds.flatMap(d=>Object.values(g[d]).flat()), mn=Math.min(...all)*.95, mx=Math.max(...all)*1.03, pos=v=>(v-mn)/(mx-mn)*100;
   const body=ds.map(d=>{ const cs=Object.entries(g[d]).map(([c,a])=>({c,n:a.length,m:median(a),lo:Math.min(...a),hi:Math.max(...a)})).sort((a,b)=>b.m-a.m);
     return `<div class="dh">${esc(d)}<small>${esc(S.zones[d]||"")}</small></div>`+cs.map(x=>`<div class="rg${x.c===hl?" me":""}"><span>${esc(x.c)}<small>${x.n}筆</small></span><div class="tr"><i style="left:${pos(x.lo)}%;width:${Math.max(1.5,pos(x.hi)-pos(x.lo))}%"></i><u style="left:${pos(x.m)}%"></u></div><em>${fmt(x.m)}</em></div>`).join(""); }).join("");
@@ -823,34 +1209,37 @@ function areaChart(d,kind){
 function viewRec(id){
   refresh(); const r=S.records.find(x=>x.id===id); if(!r) return;
   const d=r.district||parseAddr(r.addr).district;
-  const info=[["單價（仟元／坪）",r.price],["實登區間",r.rlow&&r.rhigh?`${r.rlow}～${r.rhigh}`:""],["坪數",r.ping],["屋齡",r.age],["樓層",[r.floor,r.tfloor].filter(Boolean).join("／")],["型態",r.type],["區域",d],["車位價",r.parking]].filter(x=>x[1]);
-  $("#sheet").innerHTML=`<div class="sbar"><button class="btn" id="v-edit">編輯資料</button><button class="btn sec" id="v-close">關閉</button></div><h3>${caseNo(r)}${esc(r.addr||"（無地址）")}</h3>
-    <dl class="info">${info.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>
+  const info=[["單價（仟元／坪）",r.price],["實登區間",r.rlow&&r.rhigh?`${r.rlow}～${r.rhigh}`:""],["坪數",r.ping],["屋齡",r.age],["樓層",[r.floor,r.tfloor].filter(Boolean).join("／")],["型態",r.type],["區域",d],["車位價(萬)",r.parking]].filter(x=>x[1]);
+  const cb=calibRows().find(x=>x.r.id===id);
+  sheet(`${caseNo(r)}${esc(r.addr||"（無地址）")}`, `<button class="btn" id="v-edit">編輯</button>`, `
+    <dl class="info" style="margin-top:0">${info.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>
+    ${cb?`<div class="box" style="border-color:${Math.abs(cb.err)<=.05?"var(--teal)":"var(--amber)"}"><h4>試誤校準：之後的實登</h4><p style="margin:0;font-size:14px">你估 <b>${fmt(cb.r.P)}</b>，之後 ${cb.n} 筆${cb.same?"同社區":"同路段"}成交中位數 <b>${fmt(cb.med)}</b>，偏差 <b class="${cb.err>=0?"err-up":"err-dn"}">${cb.err>=0?"+":""}${fmt(cb.err*100,1)}%</b></p>
+      <div style="margin-top:6px">${cb.cs.slice(0,6).map(c=>compCard(c.raw)).join("")}</div></div>`:""}
     ${priceChart(r.price,r.comps)}${communityBoard(commKey(r))}${d?areaChart(d,r.kind||"建坪"):""}
-    ${(r.comps||[]).map(compHTML).join("")}`;
-  $("#modal").classList.add("on"); $("#sheet").scrollTop=0;
-  $("#v-edit").onclick=()=>editForm(id); $("#v-close").onclick=closeModal;
+    ${(r.comps||[]).map(compHTML).join("")}`);
+  $("#v-edit").onclick=()=>editForm(id);
 }
-function editForm(id){
-  const r = id ? S.records.find(x=>x.id===id) : {year:(new Date().getFullYear()-1911), kind:"建坪"};
+function editForm(id, pre){
+  const r = id ? S.records.find(x=>x.id===id) : Object.assign({year:(new Date().getFullYear()-1911), kind:"建坪"}, pre&&pre.f||{});
   const f = FIELDS.map(([k,l,t,ph])=>{
     const v=esc(r[k]??"");
     if(t.startsWith("sel:")) return `<label class="f">${l}<select name="${k}">${t.slice(4).split(",").map(o=>`<option ${String(r[k]??"")===o?"selected":""} value="${o}">${o||"（不填）"}</option>`).join("")}</select></label>`;
     return `<label class="f" ${k==="addr"||k==="tags"?'style="grid-column:1/-1"':""}>${l}<input name="${k}" value="${v}" ${t==="text"?"":`inputmode="${t}"`} placeholder="${ph||""}"></label>`; }).join("");
-  let pending = null;
-  $("#sheet").innerHTML = `<h3>${id?"修改物件":"新增物件"}</h3>
-    <details id="rp-box" ${id?"":"open"} style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px">
+  let pending = pre && pre.comps ? {comps:pre.comps, rangeNote:pre.rangeNote, compIds:pre.compIds} : null;
+  sheet(id?"修改物件":"新增物件", `<button class="btn" id="ef-save">儲存</button>`, `
+    ${pending?`<div class="ok-line" style="margin:0 0 10px">已帶入估價試算：${pending.comps.length} 筆佐證、實登區間與單價，補上地址等資料後儲存</div>`:""}
+    <details id="rp-box" ${id||pending?"":"open"} style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px">
       <summary style="font-weight:700;color:var(--teal);cursor:pointer">貼上估價報告，自動帶入</summary>
       <p class="note" style="margin:6px 0">貼上報告的估價段落（Appraisal Report）。會自動帶入地址、樓層、屋齡、坪數、型態、車位、實登區間、本案單價，以及每一筆實登／聯徵佐證。<b>借款人資料請勿貼上</b>（貼到「Credit Report」之後的內容會自動忽略）。</p>
       <textarea id="rp-text" rows="6" placeholder="1、本案押品位於……&#10;2、經查佐證資料如下：（1）……&#10;4、……每建坪時價位於 xxx~xxx 仟元間，本案擬以建坪時價約 xxx 仟元勘估"></textarea>
       <button class="btn block" id="rp-go" style="margin-top:8px">解析並帶入</button><div id="rp-msg"></div>
     </details>
     <div id="cmp-cur" class="note" style="margin-bottom:8px">${(r.comps&&r.comps.length)?`已存 ${r.comps.length} 筆實登佐證 <button class="chip" style="padding:1px 8px;font-size:12px" data-src="${r.id}">查看</button>`:""}</div>
-    <form id="ef" class="grid2">${f}
+    <form id="ef" class="grid2" onsubmit="return false">${f}
     <div style="grid-column:1/-1" class="note" id="ef-auto"></div>
     <label class="f" style="grid-column:1/-1">區域（自動判斷錯誤時才填）<input name="district" value="${esc(r.district||"")}" placeholder="例 三民區"></label></form>
-    <div class="row" style="margin-top:14px"><button class="btn" id="ef-save">儲存</button><button class="btn sec" id="ef-cancel">取消</button>${id?`<span style="flex:1"></span><button class="btn warn" id="ef-del">刪除</button>`:""}</div>
-    <p class="note">本網頁不記錄借款人姓名、ID、電話、貸款金額；請勿填入這些資料。</p>`;
+    <p class="note">本網頁不記錄借款人姓名、ID、電話、貸款金額；請勿填入這些資料。</p>
+    ${id?`<div class="row" style="margin-top:14px"><span style="flex:1"></span><button class="btn warn" id="ef-del">刪除這筆</button></div>`:""}`);
   const upd=()=>{ const fd=Object.fromEntries(new FormData($("#ef"))); const pa=parseAddr(fd.addr); const d=fd.district||pa.district;
     $("#ef-auto").innerHTML = fd.addr? `自動判斷：區域 <b>${esc(d||"抓不到")}</b>．路段 <b>${esc(pa.road||"抓不到")}</b>．生活圈 <b>${esc(S.zones[d]||"其他／外縣市")}</b>` : ""; };
   $("#ef").addEventListener("input",upd); upd();
@@ -863,23 +1252,21 @@ function editForm(id){
     $("#rp-msg").innerHTML = `<div class="${got.length?"ok-line":"warn-line"}">帶入 ${got.length} 個欄位、${res.comps.length} 筆佐證${miss.length?`；沒抓到：${miss.join("、")}，請手動補`:""}</div>`
       + priceChart($("#ef [name=price]")?.value,res.comps)
       + (res.comps.length? `<div style="margin-top:8px">${res.comps.map(compHTML).join("")}</div>`:"")
-      + `<p class="note">請核對上面帶入的欄位；按「儲存」才會存檔。</p>`;
+      + `<p class="note">請核對上面帶入的欄位；按上方「儲存」才會存檔。</p>`;
     $("#rp-text").value=""; };
-  $("#modal").classList.add("on");
-  $("#ef-cancel").onclick=closeModal;
   $("#ef-save").onclick=()=>{ const fd=Object.fromEntries(new FormData($("#ef")));
     if(!fd.addr && !fd.price){ alert("至少要填地址或單價"); return; }
     if(pending){ fd.comps = pending.comps; fd.rangeNote = pending.rangeNote; }
     const rid = id || uid();
-    if(fd.comps && fd.comps.length){ const sd = fd.district || parseAddr(fd.addr).district;
+    if(pending && pending.compIds){ for(const cid of pending.compIds){ const c=S.comps.find(x=>x.id===cid); if(c) c.links=[...new Set([...(c.links||[]),rid])]; } setSel(false); }
+    else if(fd.comps && fd.comps.length){ const sd = fd.district || parseAddr(fd.addr).district;
       for(const c of fd.comps){ const pa=parseAddr(c.addr); upsertComp({src:c.src, from:"report", addr:(pa.district||!sd)?c.addr:(fd.addr.slice(0, fd.addr.indexOf(sd)+sd.length)+c.addr), district:pa.district||sd,
         date:c.date, tfloor:c.tfloor, floor:c.floor, land:c.land, bld:c.bld, age:c.age, total:c.total, park:c.park, adj:c.adj, basis:c.basis, unit:c.unit, raw:c.raw, links:[rid], community:(/同社區/.test(c.rel||"")||(c.addr&&fd.addr&&fd.addr.includes(c.addr.replace(/\d+樓.*$/,""))))?(fd.community||""):"",
         type:mapType("", c.tfloor), parkCount:c.park?1:0 }); } }
     if(id){ Object.assign(r, fd); } else { S.records.push(Object.assign({id:rid}, fd)); }
-    save(); closeModal(); render(); };
+    save(); closeModal(); render(); toast("已儲存"); };
   if(id) $("#ef-del").onclick=()=>{ if(confirm("確定刪除這筆物件？")){ S.records=S.records.filter(x=>x.id!==id); save(); closeModal(); render(); } };
 }
-function closeModal(){ $("#modal").classList.remove("on"); }
 $("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal(); });
 
 /* ====================== 資料：匯入 / 匯出 / 設定 ====================== */
@@ -946,6 +1333,10 @@ function renderData(){
     <input type="file" id="d-file" accept=".json,.csv,.tsv,.txt,application/json,text/csv" class="hide">
     <p class="note" style="margin-top:8px">加密方式：AES-256-GCM，密碼經 PBKDF2 31 萬次衍生。<b>密碼忘記就無法還原</b>，請記好。</p></div>
 
+  <div class="card"><h2>匯入實價登錄 PDF</h2><p class="sub">看過的實登（不一定是你做的案件）也能存進來：實價登錄網站 → 交易明細 → 列印／分享 → 存成 PDF，在這裡一次選多個匯入。也可以直接把 PDF 拖到網頁上。</p>
+    <button class="btn block" id="d-pdf">📄 選擇 PDF 檔</button>
+    <p class="note">自動解析地址、社區、總價、面積、樓層、屋齡、車位；沒登錄車位價的，依車位資料庫估算後扣除，並產生估價報告段落。</p></div>
+
   <div class="card"><h2>匯入物件</h2><p class="sub">可匯入 CSV 檔，或從 Excel 選取含欄位名稱的範圍，複製後貼在下面</p>
     <textarea id="d-paste" rows="5" placeholder="在 Excel 選取「年度、NO.、DATE、物件、建/地、坪數、鑑價、屋齡、車位、建物型態、樓層、總樓層、實登低、實登高、標籤」等欄位（含第一列欄位名稱），複製後貼上"></textarea>
     <div class="grid2" style="margin-top:8px"><label class="f">沒有「年度」欄時，視為<input id="d-yr" inputmode="numeric" value="${new Date().getFullYear()-1911}"></label><div style="display:flex;align-items:flex-end"><button class="btn block" id="d-go">匯入貼上的資料</button></div></div>
@@ -958,14 +1349,14 @@ function renderData(){
     <div class="row" style="margin-top:8px"><button class="btn" id="d-zsave">儲存分組</button><button class="btn sec" id="d-zreset">恢復預設</button></div></div>
 
   <div class="card"><h2>清除資料</h2><p class="sub">刪除這台裝置上的所有物件（建議先匯出備份）</p><button class="btn warn" id="d-clear">清除全部資料</button></div>
-  <p class="note" style="text-align:center">本網頁不連線、不上傳任何資料（已用 CSP 封鎖所有對外連線）。<br>建議加入主畫面使用，資料較不會被瀏覽器自動清除。<br>網頁版本 v1.2（2026/12/16）</p>`;
-  $("#d-exp").onclick=async()=>{ if(!S.records.length){ alert("沒有資料可以備份"); return; }
+  <p class="note" style="text-align:center">本網頁不連線、不上傳任何資料（已用 CSP 封鎖所有對外連線）。<br>建議加入主畫面使用，資料較不會被瀏覽器自動清除。<br>網頁版本 v2.0（2026/12/18）．試誤而後精準</p>`;
+  $("#d-exp").onclick=async()=>{ if(!S.records.length && !(S.comps||[]).length){ alert("沒有資料可以備份"); return; }
     const p1=prompt("設定備份密碼（至少 6 個字）："); if(!p1) return; if(p1.length<6){ alert("密碼太短"); return; }
     const p2=prompt("再輸入一次密碼確認："); if(p1!==p2){ alert("兩次密碼不一樣"); return; }
     const enc=await encryptData({records:S.records, comps:S.comps||[], zones:S.zones}, p1);
     const d=new Date(); const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
     download(`估價紀錄備份_${ds}.json`, JSON.stringify(enc), "application/json"); S.meta.lastBackup=Date.now(); save(); renderData(); };
-  $("#d-imp").onclick=()=>$("#d-file").click();
+  $("#d-imp").onclick=()=>$("#d-file").click(); $("#d-pdf").onclick=()=>$("#pdf-file").click();
   $("#d-file").onchange=async e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return;
     const text=await readTextFile(f); let o=null; try{ o=JSON.parse(text); }catch(_){}
     if(o && o.app==="zx-appraisal" && o.ct){ const pw=prompt("輸入備份密碼："); if(!pw) return;

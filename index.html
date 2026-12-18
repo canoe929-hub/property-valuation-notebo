@@ -99,6 +99,14 @@ hr.s{border:0;border-top:1px solid var(--line);margin:12px 0}
 .br b{display:block;height:100%;background:var(--build);border-radius:4px}
 .br.me{font-weight:700}.br.me b{background:var(--land)}
 .br em{font-style:normal;text-align:right}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sum div{background:var(--bg);border-radius:10px;padding:7px 8px;min-width:0}.sum small{display:block;font-size:11px;color:var(--muted)}
+.sum b{display:block;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+table.rk{width:100%;border-collapse:collapse;font-size:13.5px}.rk th{font-size:12px;color:var(--muted);font-weight:400;text-align:right;padding:4px 3px}
+.rk td{text-align:right;padding:8px 3px;border-top:1px solid var(--line)}.rk th:first-child,.rk td:first-child{text-align:left}.rk tr[data-c]{cursor:pointer}.rk tr.on td{background:#F3EDE1;font-weight:700}
+.drow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.drow .ad{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.drow b{font-size:17px}.drow small{grid-column:1/-1;color:var(--muted)}
 .dh{font-weight:700;font-size:13px;margin:10px 0 2px;color:var(--slate)}.dh small{font-weight:400;color:var(--muted);margin-left:6px}
 .rg{display:grid;grid-template-columns:34% 1fr 2.6em;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
 .rg span small{color:var(--muted);margin-left:4px}.rg span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -115,6 +123,7 @@ hr.s{border:0;border-top:1px solid var(--line);margin:12px 0}
 <main>
   <section id="v-est"></section>
   <section id="v-ana" class="hide"></section>
+  <section id="v-comm" class="hide"></section>
   <section id="v-list" class="hide"></section>
   <section id="v-comp" class="hide"></section>
   <section id="v-data" class="hide"></section>
@@ -123,6 +132,7 @@ hr.s{border:0;border-top:1px solid var(--line);margin:12px 0}
 <nav class="tabs">
   <button data-v="est" class="on"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-5 3 3 5-7"/></svg>估價參考</button>
   <button data-v="ana"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="3.5" height="9"/><rect x="10.25" y="6" width="3.5" height="14"/><rect x="16.5" y="13" width="3.5" height="7"/></svg>行情分析</button>
+  <button data-v="comm"><svg viewBox="0 0 24 24"><path d="M4 21V9l5-3v15M9 21V4l7 3v14M16 21v-8l4 2v6M3 21h18"/></svg>社區</button>
   <button data-v="list"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>物件</button>
   <button data-v="comp"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>實登</button>
   <button data-v="data"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>資料</button>
@@ -221,9 +231,9 @@ addEventListener("scroll",()=>{ tip.style.display="none"; },{passive:true});
 let VIEW="est";
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
 function show(v){ VIEW=v; document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  for(const x of ["est","ana","list","comp","data"]) $("#v-"+x).classList.toggle("hide",x!==v);
+  for(const x of ["est","ana","comm","list","comp","data"]) $("#v-"+x).classList.toggle("hide",x!==v);
   $("#fab").classList.toggle("hide", v!=="list"); render(); scrollTo(0,0); }
-function render(){ refresh(); ({est:renderEst,ana:renderAna,list:renderList,comp:renderComp,data:renderData})[VIEW](); badge(); }
+function render(){ refresh(); ({est:renderEst,ana:renderAna,comm:renderComm,list:renderList,comp:renderComp,data:renderData})[VIEW](); badge(); }
 function badge(){ const b=$("#bkBadge"); const t=S.meta.lastBackup;
   if(!S.records.length){ b.textContent="0 筆"; return; }
   if(!t){ b.textContent=`${S.records.length} 筆．未備份`; b.style.background="rgba(233,207,201,.35)"; return; }
@@ -407,6 +417,38 @@ function scatter(rows, opt){
 function heatColor(v,lo,hi){ if(v==null) return null; const t=hi>lo?(v-lo)/(hi-lo):.5;
   const a=[243,246,249], b=[63,125,176]; const c=a.map((x,i)=>Math.round(x+(b[i]-x)*t)); return {bg:`rgb(${c})`, fg: t>.62?"#fff":"#262626"}; }
 
+/* ====================== 社區行情 ====================== */
+let COMM={d:"",c:""};
+function commRows(){ return [...E,...EC].map(x=>Object.assign({},x,{cm:x.isComp?(x.community||""):commKey(x)})).filter(x=>x.cm&&x.P!=null&&x.kind==="建坪"&&x.district!=="未知"); }
+function renderComm(){
+  const el=$("#v-comm"), all=commRows();
+  if(!all.length){ el.innerHTML=`<div class="card empty">還沒有社區資料。<br>貼上估價報告（含「建案名稱」與同社區佐證）後，這裡會自動出現各社區行情。</div>`; return; }
+  const ds=[...new Set(all.map(x=>x.district))];
+  if(COMM.d&&!ds.includes(COMM.d)) COMM.d="";
+  const rows=COMM.d?all.filter(x=>x.district===COMM.d):all, dMed=median(rows.map(r=>r.P));
+  const cs=groupStats(rows,r=>r.district+"|"+r.cm).map(g=>{ const [d,c]=g.k.split("|"); return Object.assign(g,{key:g.k,d,c,k:COMM.d?c:`${c}（${d.replace(/[區鄉鎮]$/,"")}）`}); }).sort((a,b)=>b.med-a.med);
+  if(COMM.c&&!cs.some(g=>g.key===COMM.c)) COMM.c="";
+  const sel=cs.find(g=>g.key===COMM.c);
+  const chip=(a,v,l,on)=>`<button class="chip ${on?"on":""}" data-${a}="${esc(v)}">${esc(l)}</button>`;
+  const dg=groupStats(all,r=>r.district).sort((a,b)=>b.med-a.med);
+  const trend=groupStats(rows.filter(r=>r.q),r=>r.q).sort((a,b)=>a.k<b.k?-1:1);
+  const hi=cs[0], lo=cs[cs.length-1];
+  const prem=g=>dMed?(g.med/dMed-1)*100:0;
+  const sc=rows.map(r=>Object.assign(r,{hl:sel?(r.district+"|"+r.cm===sel.key):false}));
+  el.innerHTML=`<div class="card"><div class="chips">${chip("d","","全部行政區",!COMM.d)}${ds.map(d=>chip("d",d,d,COMM.d===d)).join("")}</div>
+    <div class="sum"><div><small>社區數</small><b>${cs.length}</b></div><div><small>資料筆數</small><b>${rows.length}</b></div><div><small>中位數</small><b>${fmt(dMed)}</b></div>
+    <div><small>最高社區</small><b>${esc(hi.c)}</b><small>${fmt(hi.med)}</small></div><div><small>最低社區</small><b>${esc(lo.c)}</b><small>${fmt(lo.med)}</small></div><div><small>高低差</small><b>${fmt(hi.med-lo.med)}</b><small>仟元／坪</small></div></div></div>
+  <div class="card"><h2>社區單價範圍</h2><p class="note">點為中位數，淡色條為中間一半，細線為最低到最高（仟元／坪）</p>${rangeChart(cs,"#3F7DB0")}</div>
+  <div class="card"><h2>社區排行</h2><table class="rk"><tr><th>社區</th><th>中位數</th><th>較${COMM.d?"本區":"全體"}</th><th>屋齡</th><th>筆數</th></tr>
+    ${cs.map(g=>{ const p=prem(g); return `<tr data-c="${esc(g.key)}" class="${sel&&sel.key===g.key?"on":""}"><td>${esc(g.k)}</td><td>${fmt(g.med)}</td><td style="color:${p>=0?"#3F7DB0":"#9E5A5A"}">${p>=0?"+":""}${p.toFixed(1)}%</td><td>${g.age!=null?fmt(g.age,1):"—"}</td><td>${g.n}</td></tr>`; }).join("")}</table><p class="note">點社區可在下方圖表標出</p></div>
+  <div class="card"><h2>屋齡與單價${sel?`：${esc(sel.c)}`:""}</h2><p class="note">${sel?"橘點為所選社區，":""}虛線為整體趨勢</p>${scatter(sc)}</div>
+  ${trend.length>1?`<div class="card"><h2>各季單價走勢</h2><p class="note">${COMM.d?esc(COMM.d):"全部"}，依成交／鑑價季度，點為中位數</p>${rangeChart(trend,"#4F7C7A")}</div>`:""}
+  ${!COMM.d&&dg.length>1?`<div class="card"><h2>行政區比較</h2>${rangeChart(dg,"#BC8445")}</div>`:""}
+  ${sel?`<div class="card"><h2>${esc(sel.c)} 明細</h2>${sel.rs.sort((a,b)=>(b.date||"")>(a.date||"")?1:-1).map(r=>`<div class="drow"><span class="tag ${r.isComp?(r.src==="聯徵鑑價"?"l":"b"):""}">${r.isComp?esc(r.src):"本案"}</span><span class="ad">${esc(r.addr||"")}</span><b>${fmt(r.P)}</b><small>${r.A!=null?"屋齡 "+r.A+" 年．":""}${r.I!=null?fmt(r.I,1)+" 坪．":""}${esc(r.date||r.q||"")}</small></div>`).join("")}</div>`:""}`;
+  el.onclick=e=>{ const c=e.target.closest("[data-d],[data-c]"); if(!c) return;
+    if(c.dataset.d!==undefined){ COMM.d=c.dataset.d; COMM.c=""; } else COMM.c=(COMM.c===c.dataset.c)?"":c.dataset.c;
+    renderComm(); };
+}
 /* ====================== 行情分析 ====================== */
 const ANA = {src:"mine", year:"all", kind:"建坪", zone:"", type:"", scatterD:""};
 function renderAna(){
@@ -734,7 +776,6 @@ function renderList(){
     .sort((a,b)=>(+b.year||0)-(+a.year||0) || (+b.no||0)-(+a.no||0));
   el.innerHTML = `<div class="card" style="padding:10px 12px"><input id="l-q" placeholder="搜尋：地址、區、路、型態、標籤、NO." value="${esc(LQ)}" type="search"></div>
   <p class="note" style="margin:0 4px 8px">${rows.length} / ${E.length} 件</p>
-  <details class="box"><summary style="font-weight:700;color:var(--slate);cursor:pointer">社區行情圖（依行政區）</summary>${communityBoard('').replace('class="box"','')}</details>
   ${E.length? rows.slice(0,300).map(caseCard).join("") : emptyMsg}`;
   const inp=$("#l-q"); inp.oninput=e=>{ LQ=e.target.value; const pos=e.target.selectionStart; renderList(); const i=$("#l-q"); i.focus(); i.setSelectionRange(pos,pos); };
   el.querySelectorAll(".case[data-id]").forEach(c=>c.onclick=()=>viewRec(c.dataset.id));

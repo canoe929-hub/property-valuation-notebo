@@ -60,7 +60,7 @@ table.t td.l{text-align:left}
 table.t tr.few td{color:var(--muted);font-style:italic}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
 .case{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
-.case .a{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case .a{font-weight:700;font-size:14px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:var(--bg);padding:6px 0 8px;margin:0 0 6px}.sbar .btn{flex:1;margin:0}
 button,.case,tr[data-c]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cno{display:inline-block;background:var(--slate);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1px;letter-spacing:.3px}
@@ -326,7 +326,7 @@ function caseNo(r){ const n=[r.year,r.no].filter(Boolean).join("-"); return n?`<
 function caseCard(r){
   const fl = r.F!=null ? `${r.F}${r.TF!=null?"/"+r.TF:""}F` : "";
   return `<div class="case" data-id="${r.id}"><div class="p">${fmt(r.P)}<small>仟元／坪${r.pos!=null?"．落點 "+pct(r.pos):""}</small></div>
-  <div class="a">${caseNo(r)}${esc(r.addr||"（無地址）")}</div>
+  <div class="a">${caseNo(r)}${esc(r.addr?r.addr.replace(/^[\u4e00-\u9fa5]{2,3}[縣市]/,""):"（無地址）")}</div>
   <div class="m"><span class="tag ${r.kind==="地坪"?"l":"b"}">${esc(r.kind||"")}</span>${r.type?`<span class="tag">${esc(r.type)}</span>`:""}
   ${r.A!=null?`屋齡 ${r.A} 年．`:""}${r.I!=null?`${fmt(r.I,2)} 坪．`:""}${fl?fl+"．":""}${r.lo!=null&&r.hi!=null?`實登 ${fmt(r.lo)}～${fmt(r.hi)}${(r.comps&&r.comps.length)?` <button class="chip" style="padding:1px 8px;font-size:12px;vertical-align:1px" data-src="${r.id}">來源 ${r.comps.length}</button>`:""}．`:((r.comps&&r.comps.length)?`<button class="chip" style="padding:1px 8px;font-size:12px" data-src="${r.id}">佐證 ${r.comps.length}</button>．`:"")}${r.PK?`車位 ${fmt(r.PK)} 萬．`:""}</div></div>`;
 }

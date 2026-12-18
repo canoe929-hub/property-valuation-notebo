@@ -60,7 +60,9 @@ table.t td.l{text-align:left}
 table.t tr.few td{color:var(--muted);font-style:italic}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
 .case{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
-.case .a{font-weight:700;font-size:14.5px}
+.case .a{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;background:var(--bg);padding:6px 0 8px;margin:0 0 6px}.sbar .btn{flex:1;margin:0}
+button,.case,tr[data-c]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cno{display:inline-block;background:var(--slate);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1px;letter-spacing:.3px}
 .case .m{font-size:12.5px;color:var(--ink2);margin-top:2px}
 .case .p{float:right;font-weight:800;font-size:17px;color:var(--ink);text-align:right;line-height:1.2}
@@ -160,7 +162,8 @@ function load(){
   try{ const o = JSON.parse(localStorage.getItem(KEY)); if(o && Array.isArray(o.records)) { o.zones = o.zones || zonesToMap(DEFAULT_ZONES); o.meta = o.meta || {}; o.comps = o.comps || []; return o; } }catch(e){}
   return {records:[], comps:[], zones:zonesToMap(DEFAULT_ZONES), meta:{}};
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ alert("儲存失敗：瀏覽器空間不足或被停用。請先匯出備份。"); } badge(); }
+var VER=0,DIRTY=true,RC={};
+function save(){ VER++; DIRTY=true; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ alert("儲存失敗：瀏覽器空間不足或被停用。請先匯出備份。"); } badge(); }
 function zonesToMap(z){ const m={}; for(const k in z) for(const d of z[k]) m[d]=k; return m; }
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
@@ -204,7 +207,7 @@ function enrich(r){
   const bY=num(r.built), refY=(ym&&ym.y)||num(r.year); const A = num(r.age)!=null ? num(r.age) : (bY!=null&&refY ? Math.max(0,refY-bY) : null);
   return Object.assign({}, r, {district, road:r.road||pa.road, zone, P:p, A, I:num(r.ping), PK:num(r.parking), F:num(r.floor), TF:num(r.tfloor), lo, hi, pos, q});
 }
-let E = [], EC = []; function refresh(){ E = S.records.map(enrich); EC = (S.comps||[]).map(enrichComp); }
+let E = [], EC = []; function refresh(){ if(!DIRTY) return; E = S.records.map(enrich); EC = (S.comps||[]).map(enrichComp); DIRTY=false; }
 refresh();
 
 /* ====================== tooltip ====================== */
@@ -233,8 +236,10 @@ let VIEW="est";
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
 function show(v){ VIEW=v; document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   for(const x of ["est","ana","comm","list","comp","data"]) $("#v-"+x).classList.toggle("hide",x!==v);
-  $("#fab").classList.toggle("hide", v!=="list"); render(); scrollTo(0,0); }
-function render(){ refresh(); ({est:renderEst,ana:renderAna,comm:renderComm,list:renderList,comp:renderComp,data:renderData})[VIEW](); badge(); }
+  $("#fab").classList.toggle("hide", v!=="list"); scrollTo(0,0);
+  if(RC[v]===VER) { badge(); return; }   // 資料沒變：直接顯示上次畫好的內容
+  requestAnimationFrame(()=>setTimeout(()=>{ if(VIEW===v){ render(); scrollTo(0,0); } },0)); }
+function render(){ refresh(); ({est:renderEst,ana:renderAna,comm:renderComm,list:renderList,comp:renderComp,data:renderData})[VIEW](); RC[VIEW]=VER; badge(); }
 function badge(){ const b=$("#bkBadge"); const t=S.meta.lastBackup;
   if(!S.records.length){ b.textContent="0 筆"; return; }
   if(!t){ b.textContent=`${S.records.length} 筆．未備份`; b.style.background="rgba(233,207,201,.35)"; return; }
@@ -819,11 +824,10 @@ function viewRec(id){
   refresh(); const r=S.records.find(x=>x.id===id); if(!r) return;
   const d=r.district||parseAddr(r.addr).district;
   const info=[["單價（仟元／坪）",r.price],["實登區間",r.rlow&&r.rhigh?`${r.rlow}～${r.rhigh}`:""],["坪數",r.ping],["屋齡",r.age],["樓層",[r.floor,r.tfloor].filter(Boolean).join("／")],["型態",r.type],["區域",d],["車位價",r.parking]].filter(x=>x[1]);
-  $("#sheet").innerHTML=`<h3>${caseNo(r)}${esc(r.addr||"（無地址）")}</h3>
+  $("#sheet").innerHTML=`<div class="sbar"><button class="btn" id="v-edit">編輯資料</button><button class="btn sec" id="v-close">關閉</button></div><h3>${caseNo(r)}${esc(r.addr||"（無地址）")}</h3>
     <dl class="info">${info.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>
     ${priceChart(r.price,r.comps)}${communityBoard(commKey(r))}${d?areaChart(d,r.kind||"建坪"):""}
-    ${(r.comps||[]).map(compHTML).join("")}
-    <div class="row" style="margin-top:14px"><button class="btn" id="v-edit">編輯資料</button><button class="btn sec" id="v-close">關閉</button></div>`;
+    ${(r.comps||[]).map(compHTML).join("")}`;
   $("#modal").classList.add("on"); $("#sheet").scrollTop=0;
   $("#v-edit").onclick=()=>editForm(id); $("#v-close").onclick=closeModal;
 }

@@ -61,6 +61,7 @@ table.t tr.few td{color:var(--muted);font-style:italic}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
 .case{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
 .case .a{font-weight:700;font-size:14.5px}
+.cno{display:inline-block;background:var(--slate);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1px;letter-spacing:.3px}
 .case .m{font-size:12.5px;color:var(--ink2);margin-top:2px}
 .case .p{float:right;font-weight:800;font-size:17px;color:var(--ink);text-align:right;line-height:1.2}
 .case .p small{display:block;font-size:11px;color:var(--muted);font-weight:400}
@@ -316,12 +317,13 @@ function compMatchCard(age, span, minY){
    <div style="margin-top:10px">${cm.sort((a,b)=>String(b.date).localeCompare(String(a.date),undefined,{numeric:true})).slice(0,15).map(c=>compCard(c.raw)).join("")}</div>`
    :`<div class="empty">這個條件下沒有實登案例</div>`}</div>`;
 }
+function caseNo(r){ const n=[r.year,r.no].filter(Boolean).join("-"); return n?`<span class="cno">${esc(n)}</span>`:""; }
 function caseCard(r){
   const fl = r.F!=null ? `${r.F}${r.TF!=null?"/"+r.TF:""}F` : "";
   return `<div class="case" data-id="${r.id}"><div class="p">${fmt(r.P)}<small>仟元／坪${r.pos!=null?"．落點 "+pct(r.pos):""}</small></div>
-  <div class="a">${esc(r.addr||"（無地址）")}</div>
+  <div class="a">${caseNo(r)}${esc(r.addr||"（無地址）")}</div>
   <div class="m"><span class="tag ${r.kind==="地坪"?"l":"b"}">${esc(r.kind||"")}</span>${r.type?`<span class="tag">${esc(r.type)}</span>`:""}
-  ${r.A!=null?`屋齡 ${r.A} 年．`:""}${r.I!=null?`${fmt(r.I,2)} 坪．`:""}${fl?fl+"．":""}${r.lo!=null&&r.hi!=null?`實登 ${fmt(r.lo)}～${fmt(r.hi)}${(r.comps&&r.comps.length)?` <button class="chip" style="padding:1px 8px;font-size:12px;vertical-align:1px" data-src="${r.id}">來源 ${r.comps.length}</button>`:""}．`:((r.comps&&r.comps.length)?`<button class="chip" style="padding:1px 8px;font-size:12px" data-src="${r.id}">佐證 ${r.comps.length}</button>．`:"")}${r.PK?`車位 ${fmt(r.PK)} 萬．`:""}${esc(r.year||"")}${r.no?"-"+esc(r.no):""}</div></div>`;
+  ${r.A!=null?`屋齡 ${r.A} 年．`:""}${r.I!=null?`${fmt(r.I,2)} 坪．`:""}${fl?fl+"．":""}${r.lo!=null&&r.hi!=null?`實登 ${fmt(r.lo)}～${fmt(r.hi)}${(r.comps&&r.comps.length)?` <button class="chip" style="padding:1px 8px;font-size:12px;vertical-align:1px" data-src="${r.id}">來源 ${r.comps.length}</button>`:""}．`:((r.comps&&r.comps.length)?`<button class="chip" style="padding:1px 8px;font-size:12px" data-src="${r.id}">佐證 ${r.comps.length}</button>．`:"")}${r.PK?`車位 ${fmt(r.PK)} 萬．`:""}</div></div>`;
 }
 function roadCard(d, kind){
   const rows = groupStats(E.filter(r=>r.district===d && r.kind===kind && r.road), r=>r.road).sort((a,b)=>b.n-a.n).slice(0,12);
@@ -817,7 +819,7 @@ function viewRec(id){
   refresh(); const r=S.records.find(x=>x.id===id); if(!r) return;
   const d=r.district||parseAddr(r.addr).district;
   const info=[["單價（仟元／坪）",r.price],["實登區間",r.rlow&&r.rhigh?`${r.rlow}～${r.rhigh}`:""],["坪數",r.ping],["屋齡",r.age],["樓層",[r.floor,r.tfloor].filter(Boolean).join("／")],["型態",r.type],["區域",d],["車位價",r.parking]].filter(x=>x[1]);
-  $("#sheet").innerHTML=`<h3>${esc(r.addr||"（無地址）")}</h3>
+  $("#sheet").innerHTML=`<h3>${caseNo(r)}${esc(r.addr||"（無地址）")}</h3>
     <dl class="info">${info.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>
     ${priceChart(r.price,r.comps)}${communityBoard(commKey(r))}${d?areaChart(d,r.kind||"建坪"):""}
     ${(r.comps||[]).map(compHTML).join("")}

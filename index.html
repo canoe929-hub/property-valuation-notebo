@@ -12,18 +12,20 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2D38'/%3E%3Cg fill='%23EDE6D6'%3E%3Crect x='13' y='36' width='6' height='15' rx='1'/%3E%3Crect x='24' y='26' width='25' height='5.5' rx='1'/%3E%3Cpath d='M36 15h6v31.5q0 4.5-4.5 4.5H29v-5.5h7z'/%3E%3C/g%3E%3Ccircle cx='13' cy='27.5' r='2.1' fill='none' stroke='%23C9A46A' stroke-width='1.3'/%3E%3Ccircle cx='24' cy='16.3' r='1.8' fill='%23C9A46A' opacity='.55'/%3E%3Ccircle cx='51.5' cy='10.5' r='3.6' fill='%23E8B964'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#F6F5F2; --card:#FFFFFF; --ink:#262626; --ink2:#4D4D4D; --muted:#6B6B6B; --line:#E3E0DA;
-  --slate:#4A6274; --slateL:#E3E9EE; --teal:#4F7C7A; --tealL:#E2EEEC; --amber:#8C6B3F; --amberL:#F3EDE1;
-  --rose:#9E5A5A; --roseL:#F3E6E3; --build:#3F7DB0; --land:#BC8445; --input:#F7F0D4;
-  --night:#1F2D38; --r:12px; --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --bg:#F3F4F6; --card:#FFFFFF; --ink:#18202A; --ink2:#3F4854; --muted:#717A86; --line:#E3E6EA;
+  --slate:#22394A; --slateL:#E8EDF1; --teal:#2F6F6B; --tealL:#EAF3F2; --amber:#A27634; --amberL:#F7F1E6;
+  --rose:#A44A4A; --roseL:#F8ECEC; --build:#3A6F9C; --land:#B8893E; --input:#FFFFFF;
+  --night:#17232D; --gold:#D9AE5F; --r:14px; --shadow:0 1px 2px rgba(16,24,40,.05);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Helvetica Neue",Arial,"PingFang TC","Noto Sans TC","Microsoft JhengHei","微軟正黑體",sans-serif;
+  --num:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;-webkit-text-size-adjust:100%}
 header{position:sticky;top:0;z-index:20;background:var(--night);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;display:flex;align-items:center;gap:10px}
 header .lg{width:34px;height:34px;flex:none;display:block}
 header .tt{flex:1;min-width:0;line-height:1.2}
 header h1{font-size:16.5px;margin:0;font-weight:700;letter-spacing:.5px}
-header .mot{font-size:11px;color:#C9B892;letter-spacing:1.5px}
+header .mot{font-family:var(--num);font-size:9.5px;font-weight:600;color:var(--gold);letter-spacing:1.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;margin-top:2px}
 body.lock{overflow:hidden}
 body.selmode main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 .sheet{padding:0!important;overscroll-behavior:contain}
@@ -48,7 +50,7 @@ body.selmode main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 #dropov{position:fixed;inset:0;z-index:90;background:rgba(31,45,56,.75);color:#fff;display:none;align-items:center;justify-content:center;font-size:20px;font-weight:700}
 #dropov.on{display:flex}
 .err-up{color:var(--rose)}.err-dn{color:var(--build)}
-header .bk{font-size:12px;background:rgba(255,255,255,.16);padding:3px 8px;border-radius:99px;white-space:nowrap}
+header .bk{flex:none;font-size:12px;background:rgba(255,255,255,.16);padding:3px 8px;border-radius:99px;white-space:nowrap}
 main{padding:12px 12px calc(84px + env(safe-area-inset-bottom));max-width:980px;margin:0 auto}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{flex:1;border:0;background:none;padding:9px 0 8px;font:inherit;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
@@ -147,11 +149,68 @@ table.rk{width:100%;border-collapse:collapse;font-size:13.5px}.rk th{font-size:1
 .info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .info div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .info dt{font-size:12px;color:var(--muted)}.info dd{margin:0;font-size:18px;font-weight:700}
+
+/* ====== v2.2 專業化版面 ====== */
+header{box-shadow:0 1px 0 rgba(255,255,255,.04),0 6px 18px rgba(10,18,26,.18)}
+header h1{font-size:16px;font-weight:600;letter-spacing:.6px}
+header .bk{flex:none;font-family:var(--num);font-size:11.5px;font-weight:500;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+main{padding-top:14px}
+.card{border:1px solid var(--line);box-shadow:var(--shadow);padding:16px}
+.card h2{font-size:15.5px;font-weight:600;color:var(--ink);letter-spacing:.3px;margin:0 0 4px}
+.card .sub,.note{color:var(--muted)}
+.eyebrow{font-family:var(--num);font-size:10.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
+label.f{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.2px}
+input,select,textarea{background-color:#fff;border:1px solid #D5DAE0;border-radius:10px;padding:9px 11px;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#A3AAB4}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,111,107,.15)}
+input[disabled]{background-color:#F4F5F7;color:#A3AAB4}
+.ro{background:#F4F5F7}
+.btn{font-weight:600;border-radius:10px;letter-spacing:.2px;transition:transform .08s,filter .15s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45}
+.btn{background:var(--slate)}
+.btn.sec{background:#fff;color:var(--slate);box-shadow:inset 0 0 0 1px #CBD3DB}
+.btn.warn{background:#fff;color:var(--rose);box-shadow:inset 0 0 0 1px #E6C4C4}
+.chip{border-color:#D5DAE0;font-size:13px;padding:5px 12px}
+.chip.on{background:var(--slate);border-color:var(--slate)}
+.kpi{background:#F7F8FA;border:1px solid #EDF0F3;border-radius:12px;padding:11px 8px}
+.kpi .t{font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:.3px}
+.kpi .v{font-family:var(--num);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.3px}
+.kpi .s{font-size:10.5px;color:#98A0AA}
+.kpi.hl{background:var(--amberL);border-color:#EFE2CB}.kpi.hl .v{color:var(--amber)}
+.case{border-color:var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+.case:hover{border-color:#C9D1D9}
+.case .a{font-weight:600}
+.case .p{font-family:var(--num);font-weight:600;font-size:19px;letter-spacing:-.3px;color:var(--slate)}
+.case .p small{font-family:var(--sans);letter-spacing:0}
+.tag{font-weight:500;border-radius:6px;padding:1px 7px}
+.cno{font-family:var(--num);font-weight:600;border-radius:5px;background:var(--night)}
+table.t th{background:#F4F6F8;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.3px;border-bottom:1px solid var(--line)}
+table.t td{font-family:var(--num)}table.t td.l{font-family:var(--sans)}
+.box{border-radius:12px;border-color:var(--line)}
+.box h4{font-weight:600;color:var(--ink)}
+.drow b{font-family:var(--num);font-weight:600}
+.info{gap:6px}.info div{border-radius:10px;padding:7px 11px}.info dt{font-size:11.5px}.info dd{font-family:var(--num);font-weight:600;font-size:16.5px}
+.rpt{background:#FBFAF7;border-color:#E7E1D3;font-size:14px;line-height:1.85;border-left:3px solid var(--gold)}
+nav.tabs{background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-top-color:var(--line)}
+nav.tabs button{font-size:11px;font-weight:500;position:relative;color:#8A939E}
+nav.tabs button svg{stroke-width:1.6}
+nav.tabs button.on{color:var(--slate);font-weight:600}
+nav.tabs button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2.5px;border-radius:0 0 3px 3px;background:var(--gold)}
+.sheet{background:var(--bg)}
+.shd{background:rgba(243,244,246,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.shd h3{font-weight:600;color:var(--ink)}
+.shd .x{background:#fff;box-shadow:inset 0 0 0 1px #D5DAE0;font-weight:500}
+.modal{background:rgba(15,22,30,.45)}
+.seg{background:#E9ECEF}.seg button{font-weight:500}.seg button.on{font-weight:600;color:var(--ink)}
+.warn-line,.ok-line{font-weight:500;border-radius:10px}
+.fab{background:var(--slate);box-shadow:0 6px 16px rgba(23,35,45,.3);font-weight:300}
+.selbar{background:var(--night);box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+svg.ch text{font-family:var(--num)}
 </style>
 </head>
 <body>
 <header><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2C3E4C"/><g fill="#EDE6D6"><rect x="13" y="36" width="6" height="15" rx="1"/><rect x="24" y="26" width="25" height="5.5" rx="1"/><path d="M36 15h6v31.5q0 4.5-4.5 4.5H29v-5.5h7z"/></g><path d="M11 31Q20 14 47 10" fill="none" stroke="#C9A46A" stroke-width="1.1" stroke-dasharray="1.2 2.8" stroke-linecap="round" opacity=".8"/><circle cx="13" cy="27.5" r="2.1" fill="none" stroke="#C9A46A" stroke-width="1.3"/><circle cx="24" cy="16.3" r="1.8" fill="#C9A46A" opacity=".6"/><circle cx="51.5" cy="10.5" r="3.6" fill="#E8B964"/></svg>
-<div class="tt"><h1>估價紀錄．高雄行情</h1><div class="mot">試 · 錯 · 校準 · 向上</div></div><span class="bk" id="bkBadge">尚未備份</span></header>
+<div class="tt"><h1>估價紀錄．高雄行情</h1><div class="mot">Trial · Error · Calibrate · Ascend</div></div><span class="bk" id="bkBadge">尚未備份</span></header>
 <main>
   <section id="v-est"></section>
   <section id="v-ana" class="hide"></section>
@@ -177,6 +236,14 @@ table.rk{width:100%;border-collapse:collapse;font-size:13.5px}.rk th{font-size:1
 "use strict";
 /* ====================== store ====================== */
 const KEY = "zx-appraisal-v1";
+/* ===== 版本：每次修改都往上加，方便之後迭代對照 ===== */
+const APP_VER = "v2.2";
+const CHANGELOG = [
+  ["v2.2","2026/12/18","頁首標語改英文（Trial · Error · Calibrate · Ascend）；整體版面專業化：系統字體（英數 SF/Segoe、中文蘋方/正黑）、數字等寬、白底輸入框、細框卡片、底部導覽金色指示條、報告段落樣式"],
+  ["v2.1","2026/12/18","匯入 PDF 依「地址＋樓層＋成交年月＋總價」自動對應原案件佐證並補齊原始資料（保留報告原文與當時採用的車位價）；新增「原始佐證補齊」進度與待補清單（可複製地址）；版本號與更新紀錄"],
+  ["v2.0","2026/12/18","Logo（階梯＋け＋試誤軌跡）；彈窗動作鍵移到最上方；直接匯入實價登錄 PDF；車位價格資料庫與估算；估價報告段落產生；勾選試算；試誤校準"],
+  ["v1.2","2026/12/16","社區行情、實登資料庫（貼上文字）、加密備份"]
+];
 const TYPES = ["公寓","華廈","大樓","透天","店面","土地","其他"];
 const DEFAULT_ZONES = {
   "市中心":["鹽埕區","新興區","前金區","苓雅區","三民區"],
@@ -1043,10 +1110,73 @@ function buildEstimate(){
       rangeNote:$("#be-out").textContent.split("\n\n")[1]||"", compIds:cs.map(c=>c.id)}); };
 }
 
+
+/* ---- 依地址自動匹配原始佐證 ---- */
+function addrParts(a){
+  a=FW(a||"").normalize("NFKC").replace(/\s/g,"").replace(/台/g,"臺").replace(/^(臺灣)?[\u4e00-\u9fa5]{2}[市縣]/,"");
+  a=a.replace(/([零一二兩三四五六七八九十百]+)(?=[樓層巷弄號段])/g,m=>{ const n=cn2n(m); return n==null?m:String(n); });
+  const pa=parseAddr(a);
+  const g=re=>(a.match(re)||[])[1]||"";
+  return {d:pa.district||"", road:pa.road||"", sec:g(/(\d+)段/), lane:g(/(\d+)巷/), alley:g(/(\d+)弄/), no:g(/(\d+(?:[之\-]\d+)?)號/).replace("-","之"), fl:g(/號.*?(\d+)樓/)||g(/(\d+)樓/)};
+}
+const ymNum = d => { const m=String(d||"").match(/^(\d{2,3})\/(\d{1,2})/); return m? +m[1]*12+ +m[2] : null; };
+/* 0＝不同物件；越高越像同一筆交易 */
+function matchScore(x, y){
+  const a=addrParts(x.addr), b=addrParts(y.addr);
+  if(!a.road||!a.no||a.road!==b.road||a.no!==b.no) return 0;
+  if(a.d&&b.d&&a.d!==b.d) return 0;
+  for(const k of ["sec","lane","alley"]) if((a[k]||b[k]) && a[k]!==b[k]) return 0;
+  let sc=50;
+  if(a.fl&&b.fl){ if(a.fl!==b.fl) return 0; sc+=20; }
+  const ta=ymNum(x.date), tb=ymNum(y.date);
+  if(ta&&tb){ if(Math.abs(ta-tb)>2) return 0; sc+= ta===tb?20:10; }
+  if(x.total&&y.total){ if(Math.abs(x.total/y.total-1)>0.03) return 0; sc+=10; }
+  return sc;
+}
+const repBasis = x => ((x&&x.raw||"").match(/扣除車位(?:實價)?\s*[\d,]+\s*[仟千]元\s*[（(]([^）)]{2,30})[）)]/)||[])[1]||"原估價報告採用車位價";
+const hasOrig = c => c && (c.from==="pdf"||c.from==="paste");
+function findMatch(c){ let best=null, bs=0;
+  for(const x of S.comps||[]){ if(x.src!=="實價登錄") continue; const sc=matchScore(c,x); if(sc>bs){ bs=sc; best=x; } }
+  return best; }
+function linkedRecs(x){ return (x&&x.links||[]).map(id=>S.records.find(r=>r.id===id)).filter(Boolean); }
+/* 把 PDF 原始資料併進報告留下的佐證（保留連結、報告原文與當時採用的車位價） */
+function mergeOrig(x, c){
+  const keep={id:x.id, links:x.links, raw:x.raw, repUnit:x.repUnit??(x.from==="report"?x.unit:undefined), repPark:x.repPark??(x.from==="report"?x.park:undefined), community:c.community||x.community};
+  const rp=keep.repPark;
+  if(c.parkCount>0 && !c.parkGiven && rp>0){ c.parkPrice=rp; c.parkAssumed=false; c.parkBasis=repBasis(x); calcComp(c); }
+  for(const k of Object.keys(x)) delete x[k];
+  Object.assign(x, c, keep, {matchedAt:Date.now()}); return x;
+}
+/* 每個案件的原始佐證：報告列的實登佐證 是否已有 PDF／明細原始資料 */
+function origStatus(r){
+  const list=(r.comps||[]).filter(c=>c.src==="實價登錄");
+  const out=list.map(c=>{ const m=(S.comps||[]).filter(hasOrig).map(x=>[x,matchScore(c,x)]).filter(z=>z[1]>0).sort((p,q)=>q[1]-p[1])[0]; return {c, m:m?m[0]:null}; });
+  return {n:out.length, done:out.filter(o=>o.m).length, items:out};
+}
+let OSV=-1, OS=null;
+function origAll(){ if(OSV===VER&&OS) return OS; const rows=S.records.map(r=>({r, st:origStatus(r)})).filter(x=>x.st.n);
+  OS={rows, n:rows.reduce((t,x)=>t+x.st.n,0), done:rows.reduce((t,x)=>t+x.st.done,0)}; OSV=VER; return OS; }
+function origCard(){ const o=origAll(); if(!o.n) return "";
+  const p=o.done/o.n;
+  return `<div class="card" id="orig-card" style="cursor:pointer"><div class="sec-h"><h2>原始佐證補齊</h2><span class="note"><b style="font-size:16px;color:var(--teal)">${o.done}</b> / ${o.n}</span></div>
+    <div style="height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:6px 0"><div style="height:100%;width:${p*100}%;background:var(--teal)"></div></div>
+    <p class="note" style="margin:0">報告裡引用的實登佐證，已有原始 PDF 資料的比例。點這裡看還缺哪幾筆；匯入 PDF 時會依地址自動對上。</p></div>`; }
+function origSheet(){
+  const o=origAll(); const miss=o.rows.filter(x=>x.st.done<x.st.n).sort((a,b)=>(+b.r.year||0)-(+a.r.year||0)||(+b.r.no||0)-(+a.r.no||0));
+  sheet("原始佐證補齊", `<button class="btn" id="os-pdf">📄 匯入 PDF</button>`, `
+   <p class="note" style="margin-top:0">已補 <b>${o.done}</b> / ${o.n} 筆．還有 ${miss.length} 件案件缺資料。到實價登錄網站依下列地址查詢，把交易明細存成 PDF 一次匯入，會依「地址＋樓層＋成交年月＋總價」自動對應到原案件。</p>
+   ${miss.map(x=>`<div class="box"><h4>${caseNo(x.r)}${esc(shortAddr(x.r.addr||""))} <span class="note" style="font-weight:400">${x.st.done}/${x.st.n}</span></h4>
+     ${x.st.items.map(it=>`<div class="drow" style="grid-template-columns:auto 1fr auto"><span class="tag ${it.m?"b":""}" style="${it.m?"":"background:var(--roseL);color:var(--rose)"}">${it.m?"✓ 已補":"待補"}</span><span class="ad">${esc(it.c.addr||"（無地址）")}</span>${it.m?`<span class="note">${esc(it.m.date||"")}</span>`:`<button class="chip" style="padding:2px 10px;font-size:12px" data-cp="${esc(it.c.addr||"")}">複製地址</button>`}<small>${esc([it.c.date,it.c.total!=null?"總價 "+fmt(it.c.total):"",it.c.unit!=null?"報告單價 "+fmt(it.c.unit):""].filter(Boolean).join("．"))}</small></div>`).join("")}</div>`).join("")||`<div class="empty">全部補齊了 🎉</div>`}`);
+  $("#os-pdf").onclick=()=>$("#pdf-file").click();
+}
+document.addEventListener("click",e=>{ const c=e.target.closest("[data-cp]"); if(c){ e.stopPropagation(); copyText(c.dataset.cp); return; } if(e.target.closest("#orig-card")) origSheet(); });
+
 /* ---- 匯入預覽（PDF／貼上共用） ---- */
 function reviewComps(parsed, bad, title){
+  for(const c of parsed){ const m=findMatch(c); const rp=m&&(m.repPark??(m.from==="report"?m.park:null)); if(rp>0 && c.parkCount>0 && !c.parkGiven){ c.parkPrice=rp; c.parkAssumed=false; c.parkBasis=repBasis(m); calcComp(c); } }
   const keys=new Set((S.comps||[]).map(compKey));
-  const item=(c,i)=>`<div class="box" data-it="${i}">${c.file?`<div class="note" style="margin-bottom:4px">📄 ${esc(c.file)}</div>`:""}${keys.has(compKey(c))?`<div class="note" style="color:var(--amber);font-weight:700">資料庫已有同地址同月份，儲存會更新</div>`:""}
+  const item=(c,i)=>`<div class="box" data-it="${i}">${c.file?`<div class="note" style="margin-bottom:4px">📄 ${esc(c.file)}</div>`:""}${(()=>{ const m=findMatch(c); if(!m) return `<div class="note" style="color:var(--teal);font-weight:700">＋ 新的實登案例</div>`;
+        const rs=linkedRecs(m); return `<div class="note" style="color:var(--amber);font-weight:700">${m.from==="report"?"↺ 對應到原案件佐證":"↺ 資料庫已有，儲存會更新"}${rs.length?"："+rs.map(r=>(r.year&&r.no?r.year+"-"+r.no+" ":"")+esc(shortAddr(r.addr||""))).join("、"):""}</div>`; })()}
       ${compCard(Object.assign({},c,{id:"tmp"+i}))}
       ${c.landOnly||c.parkOnly?"":`<div class="grid2" style="margin-top:6px"><label class="f">車位價(仟元)${c.parkCount>0&&!c.parkGiven?"．估計，可改":""}<input data-i="${i}" data-k="parkPrice" inputmode="decimal" value="${c.parkCount>0?(c.parkPrice??""):""}" ${c.parkCount>0?"":"disabled"}></label>
       <label class="f">酌減(仟元)${c.hasFurniture?"．含傢俱":""}<input data-i="${i}" data-k="adj" inputmode="decimal" value="${c.adj||0}"></label></div>
@@ -1061,7 +1191,8 @@ function reviewComps(parsed, bad, title){
   $("#rv-list").addEventListener("change", e=>{ const inp=e.target.closest("input[data-i]"); if(!inp) return; const i=+inp.dataset.i, c=parsed[i]; c[inp.dataset.k]=num(inp.value)||0;
     if(inp.dataset.k==="parkPrice"){ c.parkAssumed=false; c.parkBasis = "參佐鄰近車位行情"; } calcComp(c);
     const box=$(`#rv-list [data-it="${i}"]`); const tmp=document.createElement("div"); tmp.innerHTML=item(c,i); box.replaceWith(tmp.firstElementChild); });
-  $("#rv-save").onclick=()=>{ let a=0,u=0; for(const c of ok()){ (upsertComp(c)==="add")?a++:u++; } save(); closeModal(); render(); toast(`新增 ${a} 筆${u?`、更新 ${u} 筆`:""}`); };
+  $("#rv-save").onclick=()=>{ let a=0,u=0,m=0; for(const c of ok()){ const x=findMatch(c); if(x){ if(x.from==="report") m++; else u++; mergeOrig(x,c); } else { upsertComp(c); a++; } }
+    save(); closeModal(); render(); toast([a?`新增 ${a} 筆`:"", m?`補齊原始佐證 ${m} 筆`:"", u?`更新 ${u} 筆`:""].filter(Boolean).join("、")||"已儲存"); };
 }
 async function importPDFs(files){
   files=[...files].filter(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf"); if(!files.length) return;
@@ -1146,10 +1277,10 @@ function calibFor(d){ const rs=calibRows(); const a=rs.filter(x=>x.r.district===
 function calibCard(){
   const rs=calibRows();
   const intro=`<p class="sub">把你當時的估價單價，和<b>之後</b>同社區／同路段相近屋齡的實登成交比對。每一次偏差都是下一次估價的校正依據。</p>`;
-  if(!rs.length) return `<div class="card"><h2>試誤校準</h2>${intro}<div class="empty" style="padding:14px">還沒有可比對的案件。<br>持續匯入實價登錄 PDF，估過的社區一有新成交就會出現在這裡。</div></div>`;
+  if(!rs.length) return `<div class="card"><div class="eyebrow">Trial &amp; Error</div><h2>試誤校準</h2>${intro}<div class="empty" style="padding:14px">還沒有可比對的案件。<br>持續匯入實價登錄 PDF，估過的社區一有新成交就會出現在這裡。</div></div>`;
   const e=rs.map(x=>x.err), mb=avg(e), ma=avg(e.map(Math.abs)), in5=e.filter(v=>Math.abs(v)<=.05).length;
   const byD=groupStats(rs.map(x=>({P:x.err*100, district:x.r.district})), x=>x.district).sort((a,b)=>b.mean-a.mean);
-  return `<div class="card"><h2>試誤校準</h2>${intro}
+  return `<div class="card"><div class="eyebrow">Trial &amp; Error</div><h2>試誤校準</h2>${intro}
    <div class="grid3"><div class="kpi"><div class="t">已驗證</div><div class="v">${rs.length}</div><div class="s">件</div></div>
    <div class="kpi hl"><div class="t">平均偏差</div><div class="v">${mb>=0?"+":""}${fmt(mb*100,1)}%</div><div class="s">${mb>.03?"偏高":mb<-.03?"偏低":"大致貼近"}</div></div>
    <div class="kpi"><div class="t">誤差 ±5% 內</div><div class="v">${pct(in5/rs.length)}</div><div class="s">平均誤差 ${fmt(ma*100,1)}%</div></div></div>
@@ -1163,7 +1294,7 @@ document.addEventListener("click",e=>{ const d=e.target.closest(".drow[data-id]"
 let LQ="";
 function renderList(){
   const el=$("#v-list");
-  el.innerHTML = `<div class="card" style="padding:10px 12px"><input id="l-q" placeholder="搜尋：地址、區、路、型態、標籤、NO." value="${esc(LQ)}" type="search"></div><div id="l-res"></div>`;
+  el.innerHTML = `<div class="card" style="padding:10px 12px"><input id="l-q" placeholder="搜尋：地址、區、路、型態、標籤、NO." value="${esc(LQ)}" type="search"></div><div id="l-orig">${origCard()}</div><div id="l-res"></div>`;
   $("#l-q").oninput=debounce(()=>{ LQ=$("#l-q").value; listResults(); });
   listResults();
 }
@@ -1215,6 +1346,7 @@ function viewRec(id){
     <dl class="info" style="margin-top:0">${info.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>
     ${cb?`<div class="box" style="border-color:${Math.abs(cb.err)<=.05?"var(--teal)":"var(--amber)"}"><h4>試誤校準：之後的實登</h4><p style="margin:0;font-size:14px">你估 <b>${fmt(cb.r.P)}</b>，之後 ${cb.n} 筆${cb.same?"同社區":"同路段"}成交中位數 <b>${fmt(cb.med)}</b>，偏差 <b class="${cb.err>=0?"err-up":"err-dn"}">${cb.err>=0?"+":""}${fmt(cb.err*100,1)}%</b></p>
       <div style="margin-top:6px">${cb.cs.slice(0,6).map(c=>compCard(c.raw)).join("")}</div></div>`:""}
+    ${(()=>{ const st=origStatus(r); if(!st.n) return ""; return `<div class="box"><h4>原始佐證 ${st.done}/${st.n}</h4>${st.items.map(it=>it.m?compCard(it.m):`<div class="drow"><span class="tag" style="background:var(--roseL);color:var(--rose)">待補</span><span class="ad">${esc(it.c.addr||"")}</span><button class="chip" style="padding:2px 10px;font-size:12px" data-cp="${esc(it.c.addr||"")}">複製地址</button><small>${esc([it.c.date,it.c.total!=null?"總價 "+fmt(it.c.total):""].filter(Boolean).join("．"))}</small></div>`).join("")}${st.done<st.n?`<button class="btn sec block" style="margin-top:8px" onclick="$('#pdf-file').click()">📄 匯入這些地址的實登 PDF</button>`:""}</div>`; })()}
     ${priceChart(r.price,r.comps)}${communityBoard(commKey(r))}${d?areaChart(d,r.kind||"建坪"):""}
     ${(r.comps||[]).map(compHTML).join("")}`);
   $("#v-edit").onclick=()=>editForm(id);
@@ -1337,6 +1469,8 @@ function renderData(){
     <button class="btn block" id="d-pdf">📄 選擇 PDF 檔</button>
     <p class="note">自動解析地址、社區、總價、面積、樓層、屋齡、車位；沒登錄車位價的，依車位資料庫估算後扣除，並產生估價報告段落。</p></div>
 
+  ${origCard()}
+  <div class="card"><h2>版本 ${APP_VER}</h2><details><summary class="note" style="cursor:pointer">更新紀錄</summary>${CHANGELOG.map(([v,d,t])=>`<p class="note" style="margin:6px 0"><b>${v}</b>（${d}）${esc(t)}</p>`).join("")}</details></div>
   <div class="card"><h2>匯入物件</h2><p class="sub">可匯入 CSV 檔，或從 Excel 選取含欄位名稱的範圍，複製後貼在下面</p>
     <textarea id="d-paste" rows="5" placeholder="在 Excel 選取「年度、NO.、DATE、物件、建/地、坪數、鑑價、屋齡、車位、建物型態、樓層、總樓層、實登低、實登高、標籤」等欄位（含第一列欄位名稱），複製後貼上"></textarea>
     <div class="grid2" style="margin-top:8px"><label class="f">沒有「年度」欄時，視為<input id="d-yr" inputmode="numeric" value="${new Date().getFullYear()-1911}"></label><div style="display:flex;align-items:flex-end"><button class="btn block" id="d-go">匯入貼上的資料</button></div></div>
@@ -1349,11 +1483,11 @@ function renderData(){
     <div class="row" style="margin-top:8px"><button class="btn" id="d-zsave">儲存分組</button><button class="btn sec" id="d-zreset">恢復預設</button></div></div>
 
   <div class="card"><h2>清除資料</h2><p class="sub">刪除這台裝置上的所有物件（建議先匯出備份）</p><button class="btn warn" id="d-clear">清除全部資料</button></div>
-  <p class="note" style="text-align:center">本網頁不連線、不上傳任何資料（已用 CSP 封鎖所有對外連線）。<br>建議加入主畫面使用，資料較不會被瀏覽器自動清除。<br>網頁版本 v2.0（2026/12/18）．試誤而後精準</p>`;
+  <p class="note" style="text-align:center">本網頁不連線、不上傳任何資料（已用 CSP 封鎖所有對外連線）。<br>建議加入主畫面使用，資料較不會被瀏覽器自動清除。<br>網頁版本 <b>${APP_VER}</b>（${CHANGELOG[0][1]}）．試誤而後精準</p>`;
   $("#d-exp").onclick=async()=>{ if(!S.records.length && !(S.comps||[]).length){ alert("沒有資料可以備份"); return; }
     const p1=prompt("設定備份密碼（至少 6 個字）："); if(!p1) return; if(p1.length<6){ alert("密碼太短"); return; }
     const p2=prompt("再輸入一次密碼確認："); if(p1!==p2){ alert("兩次密碼不一樣"); return; }
-    const enc=await encryptData({records:S.records, comps:S.comps||[], zones:S.zones}, p1);
+    const enc=await encryptData({records:S.records, comps:S.comps||[], zones:S.zones, ver:APP_VER}, p1);
     const d=new Date(); const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
     download(`估價紀錄備份_${ds}.json`, JSON.stringify(enc), "application/json"); S.meta.lastBackup=Date.now(); save(); renderData(); };
   $("#d-imp").onclick=()=>$("#d-file").click(); $("#d-pdf").onclick=()=>$("#pdf-file").click();

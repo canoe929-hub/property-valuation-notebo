@@ -239,8 +239,9 @@ svg.ch text{font-family:var(--num)}
 /* ====================== store ====================== */
 const KEY = "zx-appraisal-v1";
 /* ===== 版本：每次修改都往上加，方便之後迭代對照 ===== */
-const APP_VER = "v2.6";
+const APP_VER = "v2.7";
 const CHANGELOG = [
+  ["v2.7","2026/12/18","備份多一條路：複製加密備份文字／貼上文字還原；「重新載入最新版」按鈕（主畫面模式卡舊版時用，資料不受影響）"],
   ["v2.6","2026/12/18","修正：資料量大時匯出備份卡在「加密中…」（編碼改分段處理）；加密失敗會顯示原因；頁首英文標語完整顯示"],
   ["v2.5","2026/12/18","修正：從主畫面開啟時匯出備份沒有檔案 → 改用分享選單「儲存到檔案」；備份密碼改用隱藏輸入框（不再明文顯示）"],
   ["v2.4","2026/12/18","修正：從主畫面開啟時整個畫面往下偏移（移除 iOS 透明狀態列設定）"],
@@ -1487,9 +1488,11 @@ function exportSheet(){
     $("#ex-out").innerHTML=`<div class="ok-line">備份檔已產生：${esc(name)}（${fmt(text.length/1024)} KB）</div>
       ${canShare?`<button class="btn block" id="ex-share" style="margin-top:10px">儲存備份檔（分享 → 儲存到「檔案」）</button>`:""}
       <button class="btn ${canShare?"sec":""} block" id="ex-dl" style="margin-top:8px">${canShare?"改用下載":"下載備份檔"}</button>
+      <button class="btn sec block" id="ex-cp" style="margin-top:8px">複製備份文字（貼到備忘錄／LINE 保存）</button>
       ${canShare?`<p class="note">iPhone 請用「儲存備份檔」，在分享選單選「儲存到檔案」，放到 iCloud 雲碟（主畫面模式下「下載」可能沒反應）。</p>`:""}`;
     const mark=()=>{ S.meta.lastBackup=Date.now(); save(); RC.data=-1; };
     if($("#ex-share")) $("#ex-share").onclick=async()=>{ try{ await navigator.share({files:[file], title:name}); mark(); toast("已備份"); closeModal(); render(); }catch(e){ if(e.name!=="AbortError") toast("分享失敗，請改用下載"); } };
+    $("#ex-cp").onclick=async()=>{ await copyText(text); mark(); };
     $("#ex-dl").onclick=()=>{ download(name,text,"application/json"); mark(); toast("已下載，請到「下載項目」確認"); };
   };
 }
@@ -1500,6 +1503,7 @@ function renderData(){
   <div class="card"><h2>備份</h2><p class="sub">資料只存在這台裝置的瀏覽器裡。換裝置或清除瀏覽器前，請先匯出加密備份。</p>
     <p class="${t&&(Date.now()-t)<14*864e5?"ok-line":"warn-line"}" style="margin:0 0 10px">${S.records.length} 筆物件．${(S.comps||[]).length} 筆實登．${t?"上次備份 "+new Date(t).toLocaleString("zh-TW"):"尚未備份"}</p>
     <div class="grid2"><button class="btn" id="d-exp">匯出加密備份</button><button class="btn sec" id="d-imp">匯入備份／檔案</button></div>
+    <div class="grid2" style="margin-top:8px"><button class="btn sec" id="d-ptxt">貼上備份文字還原</button><button class="btn sec" id="d-reload">重新載入最新版</button></div>
     <input type="file" id="d-file" accept=".json,.csv,.tsv,.txt,application/json,text/csv" class="hide">
     <p class="note" style="margin-top:8px">加密方式：AES-256-GCM，密碼經 PBKDF2 31 萬次衍生。<b>密碼忘記就無法還原</b>，請記好。</p></div>
 
@@ -1526,15 +1530,11 @@ function renderData(){
     exportSheet(); };
   $("#d-imp").onclick=()=>$("#d-file").click(); $("#d-pdf").onclick=()=>$("#pdf-file").click();
   $("#d-file").onchange=async e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return;
-    const text=await readTextFile(f); let o=null; try{ o=JSON.parse(text); }catch(_){}
-    if(o && o.app==="zx-appraisal" && o.ct){ const pw=await askPassword("輸入備份密碼"); if(!pw) return;
-      let data; try{ data=await decryptData(o,pw); }catch(_){ alert("密碼錯誤，或檔案已損毀"); return; }
-      const mode = S.records.length ? (confirm(`備份內有 ${data.records.length} 筆。\n\n按「確定」＝合併到現有 ${S.records.length} 筆（同年度＋NO. 以備份為準）\n按「取消」＝取代現有資料`)?"merge":"replace") : "replace";
-      if(mode==="replace"){ S.records=data.records; } else { for(const r of data.records){ const ex=S.records.find(x=>x.id===r.id || (r.year&&r.no&&String(x.year)===String(r.year)&&String(x.no)===String(r.no))); if(ex) Object.assign(ex,r); else S.records.push(r); } }
-      if(mode==="replace") S.comps = data.comps||[]; else for(const c of (data.comps||[])) upsertComp(c);
-      if(data.zones) S.zones=data.zones; save(); alert(`已匯入：物件 ${S.records.length} 筆、實登 ${(S.comps||[]).length} 筆`); render(); return; }
-    if(o && Array.isArray(o.records)){ S.records=o.records.map(r=>Object.assign({id:uid()},r)); if(o.zones) S.zones=o.zones; save(); alert(`已匯入 ${S.records.length} 筆`); render(); return; }
-    showImport(importRows(parseDelim(text), num($("#d-yr").value))); };
+    restoreText(await readTextFile(f)); };
+  $("#d-ptxt").onclick=()=>{ sheet("貼上備份文字還原", `<button class="btn" id="pt-go">還原</button>`, `<p class="note" style="margin-top:0">把「複製備份文字」複製的內容整段貼上（從備忘錄、LINE 記事本都可以）。</p><textarea id="pt-t" rows="10" placeholder='{"app":"zx-appraisal",...}'></textarea>`);
+    $("#pt-go").onclick=()=>{ const t=$("#pt-t").value.trim(); if(!t) return; closeModal(); setTimeout(()=>restoreText(t),350); }; };
+  $("#d-reload").onclick=()=>{ location.replace(location.pathname+"?v="+Date.now()); };
+
   $("#d-go").onclick=()=>{ const t=$("#d-paste").value; if(!t.trim()) return; const r=importRows(parseDelim(t), num($("#d-yr").value)); showImport(r); if(!r.err) $("#d-paste").value=""; };
   $("#d-tpl").onclick=()=>download("估價紀錄_匯入範本.csv","﻿年度,NO.,DATE,物件,建/地,坪數,鑑價,屋齡,車位,建物型態,樓層,總樓層,實登低,實登高,標籤\n115,1,1150203,高雄市三民區大順二路100號5樓,建坪,32.5,280,25,180,大樓,5,12,250,320,\n","text/csv");
   $("#d-zsave").onclick=()=>{ const m={}; for(const line of $("#d-zone").value.split("\n")){ const [z,ds]=line.split(/[:：]/); if(!z||!ds) continue; for(const d of ds.split(/[、,，\s]+/).filter(Boolean)) m[d.trim()]=z.trim(); }
@@ -1542,6 +1542,15 @@ function renderData(){
   $("#d-zreset").onclick=()=>{ if(confirm("恢復成預設分組？")){ S.zones=zonesToMap(DEFAULT_ZONES); save(); renderData(); } };
   $("#d-clear").onclick=()=>{ if(!confirm("確定清除這台裝置上的全部資料？")) return; if(prompt('請輸入「清除」兩個字確認')!=="清除") return; S.records=[]; S.comps=[]; S.meta={}; save(); render(); };
 }
+async function restoreText(text){ let o=null; try{ o=JSON.parse(text); }catch(_){}
+    if(o && o.app==="zx-appraisal" && o.ct){ const pw=await askPassword("輸入備份密碼"); if(!pw) return;
+      let data; try{ data=await decryptData(o,pw); }catch(_){ alert("密碼錯誤，或檔案已損毀"); return; }
+      const mode = S.records.length ? (confirm(`備份內有 ${data.records.length} 筆。\n\n按「確定」＝合併到現有 ${S.records.length} 筆（同年度＋NO. 以備份為準）\n按「取消」＝取代現有資料`)?"merge":"replace") : "replace";
+      if(mode==="replace"){ S.records=data.records; } else { for(const r of data.records){ const ex=S.records.find(x=>x.id===r.id || (r.year&&r.no&&String(x.year)===String(r.year)&&String(x.no)===String(r.no))); if(ex) Object.assign(ex,r); else S.records.push(r); } }
+      if(mode==="replace") S.comps = data.comps||[]; else for(const c of (data.comps||[])) upsertComp(c);
+      if(data.zones) S.zones=data.zones; save(); alert(`已匯入：物件 ${S.records.length} 筆、實登 ${(S.comps||[]).length} 筆`); render(); return; }
+    if(o && Array.isArray(o.records)){ S.records=o.records.map(r=>Object.assign({id:uid()},r)); if(o.zones) S.zones=o.zones; save(); alert(`已匯入 ${S.records.length} 筆`); render(); return; }
+    showImport(importRows(parseDelim(text), num($("#d-yr").value))); }
 function showImport(r){ const m=$("#d-msg"); if(!m) return;
   if(r.err){ m.innerHTML=`<div class="warn-line">${esc(r.err)}</div>`; return; }
   m.innerHTML=`<div class="ok-line">新增 ${r.add} 筆、更新 ${r.upd} 筆${r.skip?`、略過空白 ${r.skip} 列`:""}</div>${r.ignored.length?`<p class="note">已略過、未儲存的欄位：${r.ignored.map(esc).join("、")}</p>`:""}`;

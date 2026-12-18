@@ -561,13 +561,13 @@ function splitSections(text){
 function parseComp(t, no){
   const g=(re,i=1)=>{ const m=t.match(re); return m?m[i]:null; };
   const src = /聯徵|M30|M31/i.test(t) ? "聯徵鑑價" : /實價|實登/.test(t) ? "實價登錄" : "其他";
-  const unitM = t.match(/每\s*(建坪|地坪)[^\d仟]*?約?\s*([\d,]+(?:\.\d+)?)\s*仟元/);
-  return { no, src, date:g(/(\d{3})\s*年\s*\d{1,2}\s*月\s*(?:成交|鑑價|資料)/) ? g(/(\d{3})\s*年\s*\d{1,2}\s*月\s*(?:成交|鑑價|資料)/)+"/"+g(/\d{3}\s*年\s*(\d{1,2})\s*月\s*(?:成交|鑑價|資料)/) : g(/(\d{3})\s*\/\s*(\d{1,2})\s*(?:成交|鑑價)?\s*資料/) ? g(/(\d{3}\s*\/\s*\d{1,2})\s*(?:成交|鑑價)?\s*資料/).replace(/\s/g,"") : null,
+  const unitM = t.match(/(土地)?每\s*(建坪|地坪|坪)[^\d仟]*?約?\s*([\d,]+(?:\.\d+)?)\s*仟元/);
+  return { no, src, date:g(/(\d{3})\s*年\s*\d{1,2}\s*月\s*(?:成交|鑑價|估價|資料)/) ? g(/(\d{3})\s*年\s*\d{1,2}\s*月\s*(?:成交|鑑價|估價|資料)/)+"/"+g(/\d{3}\s*年\s*(\d{1,2})\s*月\s*(?:成交|鑑價|估價|資料)/) : g(/(\d{3})\s*\/\s*(\d{1,2})\s*(?:成交|鑑價)?\s*資料/) ? g(/(\d{3}\s*\/\s*\d{1,2})\s*(?:成交|鑑價)?\s*資料/).replace(/\s/g,"") : null,
     rel:g(/(同社區|同棟|鄰近|同路段|同區段)/), addr:(g(/(?:資料|成交)\s*[，,]\s*(?:同社區|同棟|鄰近|同路段|同區段)?\s*([^，,。：]+?)物件/)||g(/[，,]\s*([^，,。：]*?(?:路|街|段|巷|弄|號)[^，,。：]*?)物件/)||"").replace(/\s/g,"")||null,
-    struct:g(/((?:S?RC|SC|加強磚|磚))造/), tfloor:N_(g(/(\d+)\s*層/)), floor:N_(g(/(?:之)?第\s*(\d+)\s*層/)),
+    struct:g(/((?:S?RC|SC|加強磚|磚))造/), tfloor:N_(g(/(\d+)\s*層/))||(()=>{const c=g(/([一二三四五六七八九])\s*層/);return c?"一二三四五六七八九".indexOf(c)+1:null})(), floor:N_(g(/(?:之)?第\s*(\d+)\s*層/)),
     land:N_(g(/土地(?:持分)?(?:面積)?\s*約?\s*([\d.]+)\s*坪/)), bld:N_(g(/建物(?:面積)?\s*約?\s*([\d.]+)\s*坪/)), age:N_(g(/屋齡\s*約?\s*([\d.]+)\s*年/)),
-    total:N_(g(/(?:總價|數估金額|估價金額|鑑價金額|勘估值|勘估金額)\s*([\d,]+)\s*仟元/)), park:N_(g(/扣除車位(?:實價)?\s*([\d,]+)\s*[仟千]元/)),
-    adj:N_(g(/酌減[^\d，,。]*?([\d,]+)\s*仟元/)), basis:unitM?unitM[1]:null, unit:unitM?N_(unitM[2]):null, raw:t.trim().replace(/\s+/g," ") };
+    total:N_(g(/(?:成交總價|總價|成交價|鑑估價格|數估金額|估價金額|鑑價金額|勘估值|勘估金額)\s*([\d,]+)\s*仟元/)), park:N_(g(/扣除車位(?:實價)?\s*([\d,]+)\s*[仟千]元/)),
+    adj:N_(g(/酌減[^\d，,。]*?([\d,]+)\s*仟元/)), basis:unitM?(unitM[2]==="坪"?(unitM[1]?"地坪":"建坪"):unitM[2]):null, unit:unitM?N_(unitM[3]):null, raw:t.trim().replace(/\s+/g," ") };
 }
 function parseReport(text, refYear){
   text = String(text||"").replace(/\r/g,"").replace(/　/g," ").replace(/[～〜]/g,"~");
@@ -592,10 +592,11 @@ function parseReport(text, refYear){
   if(pkS){ const pm=[...pkS.matchAll(/([\d,]+)\s*仟元\s*(?:數估|核估|估列)/g)]; const pm2=[...pkS.matchAll(/以\s*([\d,]+)\s*仟元/g)];
     const v = pm.length? pm[pm.length-1][1] : pm2.length? pm2[pm2.length-1][1] : null; if(v) f.parking=String(N_(v)/10); }
   // range + chosen
-  const rng = all.match(/位於\s*([\d,]+)\s*[~\-－至]\s*([\d,]+)\s*仟元/); if(rng){ f.rlow=String(N_(rng[1])); f.rhigh=String(N_(rng[2])); }
+  const rng = all.match(/(?:位於|價約)\s*([\d,]+)\s*[~～\-－至]\s*([\d,]+)\s*仟元/); if(rng){ f.rlow=String(N_(rng[1])); f.rhigh=String(N_(rng[2])); }
   const ch = all.match(/擬以\s*(建坪|地坪)?\s*時價\s*約?\s*([\d,]+)\s*仟元/); if(ch){ f.price=String(N_(ch[2])); if(ch[1]) f.kind=ch[1]; }
-  else { const k=all.match(/每\s*(建坪|地坪)\s*時價/); if(k) f.kind=k[1]; }
-  const rangeNote = (Object.values(S_).find(x=>/時價/.test(x) && /位於/.test(x))||"").trim().replace(/\s+/g," ");
+  if(!f.price){ const d=all.match(/每\s*(建坪|地坪)\s*([\d,]+)\s*仟元\s*[）)]?\s*勘估/); if(d){ f.price=String(N_(d[2])); f.kind=d[1]; } }
+  if(!ch){ const k=all.match(/每\s*(建坪|地坪)\s*時價/); if(k) f.kind=k[1]; }
+  const rangeNote = (Object.values(S_).find(x=>/(時價|每地坪價約)/.test(x) && /(位於|價約)/.test(x))||"").trim().replace(/\s+/g," ");
   return {f, comps, rangeNote: rangeNote.length<400 ? rangeNote : rangeNote.slice(0,400)};
 }
 
